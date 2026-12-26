@@ -110,7 +110,7 @@ dialog::backdrop{background:rgba(50,28,32,.6)}
 #lista-paralelos{display:grid;gap:22px;margin-top:36px}
 .paralelo{display:flex;flex-direction:column;height:100%;border-radius:28px;overflow:hidden;text-decoration:none;color:#3b2c2e;background:var(--pastel);box-shadow:var(--sombra-objeto);transition:transform .3s}
 #lista-paralelos li:nth-child(even) .paralelo{background:var(--mango)}
-.paralelo img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% var(--foco,50%)}
+.paralelo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:var(--foco,50%)}
 .paralelo div{flex:1;display:flex;flex-direction:column;align-items:center;padding:24px 22px 28px;text-align:center}
 .paralelo h3{font-size:clamp(23px,2.6vw,30px);line-height:1.15;font-weight:600;text-wrap:balance}
 .paralelo p{max-width:34ch;margin:8px 0 20px;text-wrap:balance}
@@ -358,8 +358,8 @@ const TEMAS = ["Cultura", "Deporte", "Sustentabilidad", "UGC", "Viajes"];
 
 // Proyectos fuera de las redes. pagina: el archivo que se abre al tocar la tarjeta
 const PARALELOS = [
-  { titulo: "Alianza CAIC y CCAAR", texto: "Uní a un club y a una escuela de alemán de Rosario.", foto: "alianza-club", foco: "35%", pagina: "alianza.html" },
-  { titulo: "Challenge ODS", texto: "Participé en el desafío del Goethe-Institut Argentina.", foto: "ods-17", foco: "28%", pagina: "challenge-ods.html" }
+  { titulo: "Alianza CAIC y CCAAR", texto: "Uní a un club y a una escuela de alemán de Rosario.", foto: "alianza-acuerdo", foco: "16% 0", pagina: "alianza.html" },
+  { titulo: "Challenge ODS", texto: "Participé en el desafío del Goethe-Institut Argentina.", foto: "ods-goethe", foco: "50% 0", pagina: "challenge-ods.html" }
 ];
 
 // ver: qué proyectos se abren al tocar la tarjeta
