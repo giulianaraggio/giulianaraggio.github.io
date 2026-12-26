@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Giuliana Raggio</title>
-<meta name="description" content="Giuli: deporte, viajes, libros y pelis. Mis redes, mi último video y cómo trabajar juntos.">
+<meta name="description" content="Giuli: deporte, viajes, libros y pelis. Mis redes, mis últimos posteos y cómo trabajar juntos.">
 <meta name="theme-color" content="#f794b5">
 <meta property="og:title" content="Giuliana Raggio">
-<meta property="og:description" content="Mis redes, mi último video y cómo trabajar juntos.">
+<meta property="og:description" content="Mis redes, mis últimos posteos y cómo trabajar juntos.">
 <meta property="og:image" content="img/foto-cafe.webp">
 <link rel="icon" href="img/nuevos/flor-rosa.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -231,24 +231,6 @@ img { display: block; max-width: 100%; }
     </div>
   </section>
 
-  <!-- 3 · ÚLTIMO VIDEO DE YOUTUBE (se actualiza solo) -->
-  <section class="sec">
-    <div class="sec__head reveal">
-      <h2 class="sec__titulo">Entretenimiento <span class="ser">a bordo</span></h2>
-      <p class="sec__bajada">Mi último video de YouTube, recién subido.</p>
-    </div>
-    <div class="pantalla reveal">
-      <div class="pantalla__barra">
-        <span class="pantalla__luz"><i></i>Ahora en pantalla</span>
-        <span>YouTube</span>
-      </div>
-      <div class="pantalla__marco" id="video"></div>
-    </div>
-    <div class="mas reveal">
-      <a class="btn btn--borde" id="btn-canal" target="_blank" rel="noopener">Ver todos mis videos</a>
-    </div>
-  </section>
-
   <!-- 4 · ÚLTIMOS 3 POSTEOS DE INSTAGRAM (salen de posteos.json) -->
   <section class="sec">
     <div class="sec__head reveal">
@@ -346,10 +328,6 @@ img { display: block; max-width: 100%; }
 const GIULI = {
   instagram: "https://www.instagram.com/giulianaraggio_/",
   youtube:   "https://www.youtube.com/@giulianafrancescaraggio",
-  // Tu canal. Con esto el video de arriba se actualiza solo cada vez que subís uno.
-  youtubeCanalId: "UCDCgGPWHFB_T7EmixcB44Sw",
-  // Último video subido (17/11/2026). Lo que va después de youtu.be/ o de v= en el link.
-  ultimoVideo: { id: "XAdbw1QgPbE", titulo: "Así se come en Alemania: Gulasch, Spätzle, chucrut y tortas | Colectividades Rosario 2026" },
   linkedin:  "https://www.linkedin.com/in/giulianafrancescaraggio",
   whatsapp:  "https://wa.me/5493413827780",
   mail:      "giulianaraggio2002@gmail.com",
@@ -403,7 +381,6 @@ const abrir = (el, url, nuevaPestana = true) => { el.href = url; if (nuevaPestan
 // Redes de la portada y botones
 abrir($("#r-ig"), GIULI.instagram); abrir($("#r-yt"), GIULI.youtube);
 abrir($("#r-in"), GIULI.linkedin);  abrir($("#r-wa"), GIULI.whatsapp);
-abrir($("#btn-canal"), GIULI.youtube); abrir($("#btn-ig"), GIULI.instagram);
 abrir($("#btn-wa"), GIULI.whatsapp);
 abrir($("#btn-nota"), GIULI.nota); abrir($("#btn-mail"), "mailto:" + GIULI.mail, false);
 $("#mail-txt").textContent = GIULI.mail;
@@ -445,12 +422,6 @@ function conPrevia(caja, idMiniatura, titulo, srcVideo) {
       referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
   });
 }
-// Último video: la miniatura es del último subido (actualizá "ultimoVideo" en GIULI cuando subas otro);
-// al tocar play corre la lista de "subidas" del canal, que siempre arranca por el más nuevo.
-const lista = "UULF" + GIULI.youtubeCanalId.slice(2);
-conPrevia($("#video"), GIULI.ultimoVideo.id, GIULI.ultimoVideo.titulo,
-  `https://www.youtube-nocookie.com/embed/videoseries?list=${lista}&rel=0&modestbranding=1&autoplay=1`);
-
 // Tablero de salidas con letras que giran
 const ANCHO = 9, LETRAS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 const vuelosEl = $("#vuelos");
