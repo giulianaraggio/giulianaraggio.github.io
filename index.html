@@ -352,7 +352,7 @@ const GIULI = {
   ],
 
   // Tu portfolio: el link a la web y la imagen de vista previa (guardala en img/).
-  portfolio: { link: "", img: "" },
+  portfolio: { link: "portfolio/", img: "portfolio/img/vista-previa.jpg" },
 
   // El reel que explica tu deporte (botón de la portada).
   faustball: "https://www.instagram.com/giulianaraggio_/reel/DbojV6whSSN/",
@@ -469,8 +469,8 @@ reloj(); setInterval(reloj, 15000);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 abrir($("#btn-faustball2"), GIULI.faustball);
 if (GIULI.portfolio.link) { 
-  abrir($("#portfolio"), GIULI.portfolio.link);
-  $("#portfolio-bajada").textContent = "Entrá a ver mis trabajos.";
+  abrir($("#portfolio"), GIULI.portfolio.link, false);
+  $("#portfolio-bajada").textContent = "Entrá a ver mis proyectos y el contenido que hago.";
   $("#portfolio-pie").hidden = false;
 }
 if (GIULI.portfolio.img) $("#portfolio-vista").innerHTML = `<img src="${esc(GIULI.portfolio.img)}" alt="Vista previa de mi portfolio">`;

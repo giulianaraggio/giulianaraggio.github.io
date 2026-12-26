@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio de Giuli</title>
+<meta name="claude:search" content="Portfolio web de una creadora de contenido, en español. Se recorre un carrusel de clips que se arrastra, una grilla de proyectos en video que se abren al tocarlos, los formatos que hace, el tipo de marcas con las que quiere trabajar y cómo contactarla. Fondo crema, tarjetas rosas y amarillas, fotos y videos verticales.">
+<meta name="description" content="Proyectos, formatos y colaboraciones de Giuli Raggio, creadora de contenido.">
+<link rel="icon" href="img/flor-rosa.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@1&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --crema:#fff1ea; --rosa:#f794b5; --mango:#ffc25e; --blanco:#fff; --texto:#4a3b3d;
+  --sombra-letra:0 1px 2px rgba(150,40,80,.45),0 3px 12px rgba(150,40,80,.3);
+  --sombra-objeto:0 4px 8px rgba(150,40,80,.14),0 14px 32px rgba(150,40,80,.2);
+  --margen:max(20px,5vw);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--crema);color:var(--texto);font:400 17px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+img,video{display:block;max-width:100%}
+h1,h2,h3,p,ul{margin:0;padding:0}
+ul{list-style:none}
+a{color:inherit}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--mango);outline-offset:4px;border-radius:12px}
+em{font:italic 400 1em/1 "DM Serif Display",Georgia,serif}
+h1,h2{font-weight:600;letter-spacing:-.02em;line-height:1.06;text-wrap:balance}
+h1{font-size:clamp(44px,8vw,96px)}
+h2{font-size:clamp(34px,5vw,60px)}
+h1 em,h2 em{color:var(--rosa);text-shadow:var(--sombra-letra);letter-spacing:0}
+section{padding:clamp(64px,9vw,120px) var(--margen)}
+.ancho{max-width:1200px;margin-inline:auto}
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 28px;border-radius:99px;
+  font-weight:600;text-decoration:none;background:var(--mango);box-shadow:var(--sombra-objeto);transition:transform .2s}
+.boton:hover{transform:translateY(-3px)}
+
+/* Inicio */
+.inicio{padding:clamp(28px,5vw,56px) 0 clamp(48px,6vw,80px);overflow:clip}
+.inicio__texto{padding-inline:var(--margen);text-align:center}
+.inicio__texto p{max-width:32ch;margin:16px auto 0;font-size:clamp(17px,2vw,21px);text-wrap:balance}
+.rueda{position:relative;height:clamp(400px,58vh,560px);margin-top:clamp(20px,3vw,36px);perspective:1100px;cursor:grab;touch-action:pan-y;user-select:none}
+.rueda:active{cursor:grabbing}
+.rueda div{position:absolute;top:50%;left:50%;height:88%;aspect-ratio:9/16;border-radius:24px;overflow:hidden;
+  background:#e9d9d3;box-shadow:var(--sombra-objeto);will-change:transform}
+.rueda video{width:100%;height:100%;object-fit:cover;pointer-events:none}
+
+/* Proyectos */
+.proyectos{background:var(--blanco)}
+.filtros{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 28px}
+.filtros button{flex:none;min-height:44px;padding:8px 20px;border-radius:99px;font-weight:500;font-size:16px;background:var(--crema);transition:background .2s}
+.filtros button[aria-pressed=true]{background:var(--mango);font-weight:600}
+.pantalla{position:relative;border-radius:22px;overflow:hidden;background:#e9d9d3;box-shadow:var(--sombra-objeto)}
+.pantalla video,.pantalla img{width:100%;height:100%;object-fit:cover}
+.grilla{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}
+.grilla li[hidden]{display:none}
+.tarjeta{display:block;width:100%;text-align:left}
+.tarjeta .pantalla{aspect-ratio:4/5;transition:transform .3s}
+.tarjeta video{object-position:50% var(--foco,60%)}
+.tarjeta .ancha>img{object-position:0 50%}
+.tarjeta b{display:block;margin-top:14px;font-weight:600;font-size:17px;line-height:1.25;text-wrap:balance}
+.tarjeta small{display:block;margin-top:4px;font-size:14px}
+.play{position:absolute;right:10px;top:10px;width:38px;height:38px;border-radius:50%;background:var(--rosa);display:grid;place-items:center;box-shadow:var(--sombra-objeto);transition:transform .3s}
+.play svg{width:20px;height:20px;fill:var(--crema)}
+@media(hover:hover){.tarjeta:hover .pantalla{transform:translateY(-6px)}.tarjeta:hover .play{transform:scale(1.15)}}
+@media(max-width:599px){.filtros{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--margen)*-1);padding-inline:var(--margen)}.filtros::-webkit-scrollbar{display:none}}
+@media(min-width:600px){.grilla{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 20px}}
+@media(min-width:1000px){.grilla{grid-template-columns:repeat(5,minmax(0,1fr));gap:44px 22px}}
+
+/* Proyecto abierto */
+dialog{border:0;padding:0;margin:auto;color:var(--texto);background:var(--crema);width:100%;max-width:100%;height:100dvh;max-height:100dvh;overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(50,28,32,.6)}
+.abierto{min-height:100%;display:grid;grid-template-rows:auto 1fr;gap:20px;padding:72px 20px 24px}
+.abierto .pantalla{height:min(56dvh,560px);aspect-ratio:9/16;margin-inline:auto;max-width:100%}
+.abierto .foto{aspect-ratio:4/5;height:auto;width:min(100%,45dvh)}
+.abierto .ancha{aspect-ratio:16/9;height:auto;width:100%}
+.foto img{position:absolute;inset:0;opacity:0;transition:opacity .5s}
+.foto img.ve{opacity:1}
+.abierto h3{font-size:clamp(26px,3.4vw,42px);line-height:1.12;font-weight:600;letter-spacing:-.02em;text-wrap:balance;margin-bottom:12px}
+.abierto small{display:block;font-size:16px;font-weight:600;margin-bottom:6px}
+.abierto__texto{display:flex;flex-direction:column}
+.abierto .boton{align-self:flex-start;margin-top:20px}
+.pasar{display:flex;justify-content:space-between;gap:12px;margin-top:auto;padding-top:24px}
+.pasar button{min-height:48px;padding:10px 22px;border-radius:99px;background:var(--blanco);font-weight:600;box-shadow:0 4px 12px rgba(150,40,80,.12)}
+.cerrar{position:fixed;top:14px;right:14px;z-index:2;width:48px;height:48px;border-radius:50%;background:var(--rosa);display:grid;place-items:center;box-shadow:var(--sombra-objeto)}
+.cerrar svg{width:22px;height:22px;stroke:var(--crema);stroke-width:3;stroke-linecap:round}
+@media(min-width:760px){
+  dialog{width:min(92vw,960px);height:fit-content;max-height:92dvh;border-radius:32px}
+  .abierto{grid-template:auto/auto minmax(0,1fr);gap:44px;padding:36px}
+  .abierto .pantalla{height:min(76dvh,620px)}
+  .abierto .foto{height:auto;width:min(46vw,440px)}
+  .abierto .ancha{height:auto;width:min(48vw,500px)}
+  .abierto__texto{padding-top:64px}
+  .cerrar{position:absolute;top:28px;right:28px}
+}
+
+/* Formatos */
+.formatos ul{display:grid;grid-auto-flow:column;grid-auto-columns:min(72vw,270px);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;
+  margin:32px calc(var(--margen)*-1) 0;padding:6px var(--margen) 34px;scroll-padding-inline:var(--margen);scrollbar-width:none}
+.formatos ul::-webkit-scrollbar{display:none}
+.formatos li{scroll-snap-align:start}
+.formatos .pantalla{width:100%;aspect-ratio:3/4.6}
+.formatos h3{font-size:21px;font-weight:600;margin-top:18px}
+@media(min-width:900px){.formatos ul{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-inline:0;padding-inline:0;overflow:visible}
+  .formatos li:nth-child(even){transform:translateY(36px)}.formatos ul{padding-bottom:36px}}
+
+/* Marcas */
+.marcas{background:var(--blanco)}
+.marcas .ancho>p{margin-top:16px;max-width:52ch}
+.marcas ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;margin-top:40px}
+.marcas li{position:relative;border-radius:28px;padding:26px 26px 28px;background:var(--mango);box-shadow:var(--sombra-objeto);transition:transform .3s}
+.marcas li:nth-child(odd){background:var(--rosa)}
+.marcas li:hover{transform:rotate(-1.5deg) translateY(-6px)}
+.marcas img{width:92px;height:92px;object-fit:contain;transition:transform .35s}
+.marcas li:hover img{transform:rotate(10deg) scale(1.12)}
+.marcas h3{font-size:24px;line-height:1.2;font-weight:600;margin:16px 0 8px;color:#3b2c2e}
+.marcas li p{color:#3b2c2e}
+@media(max-width:600px){.marcas li{display:grid;grid-template-columns:76px 1fr;column-gap:16px;padding:20px}.marcas li img{width:76px;height:76px;grid-row:1/4}.marcas h3{font-size:21px;margin-top:4px}}
+.marcas .nombres{font-weight:600;margin-top:10px}
+
+/* Contacto */
+.contacto{position:relative;padding:clamp(40px,6vw,72px) var(--margen);min-height:min(92vh,820px);display:flex;align-items:flex-end;color:var(--crema);isolation:isolate;background:#3a2a22}
+.contacto>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;z-index:-2}
+.contacto::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(40,22,18,.46)}
+.contacto .ancho{width:100%}
+.contacto h2{font-size:clamp(42px,7vw,84px);text-shadow:0 2px 18px rgba(40,10,20,.45)}
+.contacto h2 em{color:var(--mango);text-shadow:inherit}
+.contacto p{margin:16px 0 26px;max-width:40ch;font-size:19px;text-shadow:0 1px 10px rgba(40,10,20,.6)}
+.contacto nav{display:flex;flex-wrap:wrap;gap:12px}
+.contacto .boton{color:var(--texto)}
+.contacto .boton+.boton{background:var(--crema)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="inicio">
+  <div class="inicio__texto">
+    <h1>Hola, soy <em>Giuli</em></h1>
+    <p>Hago contenido sobre mis hobbies: deporte, viajes, libros y pelis.</p>
+  </div>
+  <div class="rueda" id="rueda" aria-label="Clips de mis videos. Arrastrá para girarlos." role="img"></div>
+</header>
+
+<main>
+<section class="proyectos" id="proyectos">
+  <div class="ancho">
+    <h2>Mis <em>proyectos</em></h2>
+    <div class="filtros" id="filtros" role="group" aria-label="Filtrar por tema"></div>
+    <ul class="grilla" id="lista"></ul>
+  </div>
+</section>
+
+<section class="formatos" id="formatos">
+  <div class="ancho">
+    <h2>Qué tipo de contenido <em>hago</em></h2>
+    <ul id="lista-formatos"></ul>
+  </div>
+</section>
+
+<section class="marcas" id="marcas">
+  <div class="ancho">
+    <h2>Marcas con las que me gustaría <em>trabajar</em></h2>
+    <p>Las que ya son parte de mi vida, porque así el contenido sale natural. Estas son algunas ideas de lo que podríamos hacer.</p>
+    <ul id="lista-marcas"></ul>
+  </div>
+</section>
+</main>
+
+<dialog id="proyecto" aria-labelledby="proyecto-titulo">
+  <button class="cerrar" id="cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <div class="abierto" id="abierto"></div>
+</dialog>
+
+<footer class="contacto" id="contacto">
+  <img src="img/foto-cafe.webp" alt="Giuli sonriendo en un café" loading="lazy">
+  <div class="ancho">
+    <h2>¿Hacemos algo <em>juntos?</em></h2>
+    <p>Contame qué tenés en mente y lo pensamos.</p>
+    <nav aria-label="Contacto">
+      <a class="boton" id="c-mail">Mandame un mail</a>
+      <a class="boton" id="c-wa" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="boton" id="c-ig" target="_blank" rel="noopener">Instagram</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+{
+/* ───── Todo lo que se edita está acá ───── */
+const CONTACTO = {
+  mail: "giulianaraggio2002@gmail.com",
+  whatsapp: "https://wa.me/5493413827780",
+  instagram: "https://www.instagram.com/giulianaraggio_/"
+};
+
+// Clips del inicio, en orden. El primero queda al centro.
+const RUEDA = ["hola", "gym", "caro", "leer", "fiesta", "compu", "cancha", "avion", "perfume"];
+
+// clip: video/<clip>.mp4 + img/<clip>.jpg · fotos: carrusel · ancha: imagen horizontal · link: opcional · foco: altura del recorte en la grilla
+const PROYECTOS = [
+  { titulo: "Lo que Dune sabía de la IA", tema: "Libros y pelis", tipo: "Reel", clip: "dune",
+    texto: "Una peli de ciencia ficción para pensar cuánto le dejamos decidir a la inteligencia artificial.",
+    link: "https://www.instagram.com/reel/DhJTiELRHRO/" },
+  { titulo: "Me dijeron que no sabía hablar alemán", tema: "Colaboraciones", tipo: "Colaboración con Alemán Online", clip: "aleman",
+    texto: "Mi respuesta a los comentarios sobre mi alemán, junto a Patri: hablar un idioma es animarse.",
+    link: "https://www.instagram.com/reel/DgNNVc-Md8-/" },
+  { titulo: "Modo Competencia", tema: "Deporte", tipo: "Serie de tres capítulos", clip: "competencia",
+    texto: "Lo que pasa en la cabeza cuando competís: la presión, los errores y las ganas de divertirse.",
+    link: "https://www.instagram.com/reel/DeukcYxsaDH/" },
+  { titulo: "¿Qué es lo más caro que tenés?", tema: "Viajes", tipo: "Reel", clip: "caro",
+    texto: "Mis viajes, para responder que lo más caro que tengo son las experiencias.",
+    link: "https://www.instagram.com/reel/DehyO8pslTt/" },
+  { titulo: "Si voy a influenciarte, que sea a leer", tema: "Libros y pelis", tipo: "Carrusel", fotos: ["leer-1", "leer-2", "leer-3"],
+    texto: "Tres cosas a las que sí quiero influenciar: leer, cuidar lo que consumimos y animarse a probar.",
+    link: "https://www.instagram.com/p/DgsWlG3kSM2/" },
+  { titulo: "De Rosario al World Tour", tema: "Deporte", tipo: "Reel animado", clip: "worldtour", foco: "15%",
+    texto: "Mi historia en el faustball, contada con caricaturas.",
+    link: "https://www.instagram.com/p/DezvL7pMMbY/" },
+  { titulo: "wtf is clean girl", tema: "Deporte", tipo: "Reel", clip: "clean",
+    texto: "Pesas, transpiración y festejos: el lado menos prolijo de ser deportista.",
+    link: "https://www.instagram.com/reel/DecFN58MZEX/" },
+  { titulo: "Un día conmigo", tema: "Vida diaria", tipo: "Minivlog", clip: "vlog", foco: "15%",
+    texto: "Desayuno, partido, computadora y cumple de papá. Un día entero, sin filtro.",
+    link: "https://www.instagram.com/reel/DeXE29-xCZS/" },
+  { titulo: "Consumo, influencers y medio ambiente", tema: "Vida diaria", tipo: "Reel", clip: "consumo",
+    texto: "Una pregunta incómoda para quienes hacemos contenido: ¿cuándo miraste la etiqueta?",
+    link: "https://www.instagram.com/reel/DgiIeDXOYhm/" },
+  { titulo: "Un finde en Suiza", tema: "Viajes", tipo: "Vlog de YouTube", ancha: "suiza",
+    texto: "Ruta, montañas y un fin de semana contado con más tiempo.",
+    link: "https://www.youtube.com/watch?v=qc2Xuh8Mx7w" }
+];
+
+const FORMATOS = [
+  { titulo: "Reels a cámara", texto: "Una idea, una historia y una pregunta que te queda dando vueltas.", clip: "hola" },
+  { titulo: "Vlogs", texto: "Viajes, partidos y días comunes, contados desde adentro.", clip: "fiesta" },
+  { titulo: "Carruseles", texto: "Recomendaciones y aprendizajes para guardar y compartir.", foto: "leer-1" },
+  { titulo: "Videos para marcas", texto: "Tu producto en mi rutina real, contado con mis palabras.", clip: "perfume" }
+];
+
+// marcas: nombres concretos, por ejemplo ["Marca 1", "Marca 2"]. Si está vacío no se muestra nada.
+const MARCAS = [
+  { icono: "pelota", titulo: "Deporte", texto: "Un entrenamiento o un torneo de verdad, con tu producto en el bolso.", marcas: [] },
+  { icono: "avion", titulo: "Viajes", texto: "Un vlog de destino con los datos que yo hubiera querido tener antes de ir.", marcas: [] },
+  { icono: "libro", titulo: "Libros y cine", texto: "Una historia convertida en una reflexión para charlar en los comentarios.", marcas: [] },
+  { icono: "chat", titulo: "Idiomas y educación", texto: "Lo que aprendí viviendo en Alemania, con errores incluidos.", marcas: [] },
+  { icono: "remera", titulo: "Ropa y consumo responsable", texto: "Qué uso, por qué lo elijo y cuánto me dura.", marcas: [] },
+  { icono: "cafe", titulo: "Café y comida rica", texto: "Un desayuno, una charla y un lugar que dan ganas de conocer.", marcas: [] }
+];
+/* ───── Fin de lo editable ───── */
+
+const $ = s => document.querySelector(s);
+const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const clip = n => `<video src="video/${n}.mp4" poster="img/${n}.jpg" muted loop playsinline preload="none"></video>`;
+const play = v => { if (!quieto) v.play().catch(() => {}); };
+
+$("#c-mail").href = "mailto:" + CONTACTO.mail;
+$("#c-wa").href = CONTACTO.whatsapp;
+$("#c-ig").href = CONTACTO.instagram;
+
+/* Rueda de clips */
+const rueda = $("#rueda");
+rueda.innerHTML = RUEDA.map(n => `<div>${clip(n)}</div>`).join("");
+const cartas = [...rueda.children], N = cartas.length;
+let giro = 0, impulso = 0, arrastre = null, visible = true;
+const pintar = () => {
+  const paso = cartas[0].offsetWidth * .86;
+  cartas.forEach((c, i) => {
+    let d = ((i - giro) % N + N) % N; if (d > N / 2) d -= N;
+    const a = Math.abs(d), v = c.firstChild;
+    c.style.transform = `translate(-50%,-50%) translateX(${d * paso}px) translateZ(${-Math.min(a, 4) * 110}px) rotateY(${-d * 13}deg)`;
+    c.style.zIndex = 100 - Math.round(a * 10);
+    c.style.opacity = a > N / 2 - .6 ? 0 : 1;
+    const cerca = visible && a < innerWidth / 2 / paso + .8;
+    if (cerca && v.paused && !v.dataset.on) { v.dataset.on = 1; play(v); }
+    if (!cerca && v.dataset.on) { delete v.dataset.on; v.pause(); }
+  });
+};
+let antes = 0;
+const cuadro = t => {
+  const dt = Math.min(50, t - antes); antes = t;
+  if (visible && !arrastre) { giro += dt * .00012 + impulso; impulso *= .94; pintar(); }
+  if (!quieto) requestAnimationFrame(cuadro);
+};
+rueda.onpointerdown = e => { arrastre = { x: e.clientX }; rueda.setPointerCapture(e.pointerId); };
+rueda.onpointermove = e => {
+  if (!arrastre) return;
+  const dx = (e.clientX - arrastre.x) / (cartas[0].offsetWidth * .86);
+  arrastre.x = e.clientX; giro -= dx; impulso = -dx * .5; pintar();
+};
+rueda.onpointerup = rueda.onpointercancel = () => arrastre = null;
+new IntersectionObserver(([x]) => { visible = x.isIntersecting; pintar(); }).observe(rueda);
+addEventListener("resize", pintar);
+pintar(); requestAnimationFrame(cuadro);
+
+/* Proyectos: grilla y proyecto abierto */
+const media = p => p.clip ? `<div class="pantalla">${clip(p.clip)}</div>`
+  : p.fotos ? `<div class="pantalla foto">${p.fotos.map((f, i) => `<img src="img/${f}.jpg" alt="${p.titulo}, imagen ${i + 1}" class="${i ? "" : "ve"}">`).join("")}</div>`
+  : `<div class="pantalla ancha"><img src="img/${p.ancha}.jpg" alt="${p.titulo}"></div>`;
+const PLAY = `<span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>`;
+$("#lista").innerHTML = PROYECTOS.map((p, i) => `<li><button class="tarjeta" data-i="${i}">
+  <span class="pantalla ${p.ancha ? "ancha" : ""}" style="display:block${p.foco ? `;--foco:${p.foco}` : ""}">${p.clip ? clip(p.clip) : `<img src="img/${p.ancha || p.fotos[0]}.jpg" alt="" loading="lazy">`}${p.fotos ? "" : PLAY}</span>
+  <b>${p.titulo}</b><small>${p.tipo}</small></button></li>`).join("");
+const filas = [...document.querySelectorAll("#lista li")];
+
+const ventana = $("#proyecto");
+let actual = 0;
+const mostrar = i => {
+  actual = i; const p = PROYECTOS[i];
+  $("#abierto").innerHTML = `${media(p)}<div class="abierto__texto"><h3 id="proyecto-titulo">${p.titulo}</h3><small>${p.tipo}</small><p>${p.texto}</p>
+    ${p.link ? `<a class="boton" href="${p.link}" target="_blank" rel="noopener">${p.ancha ? "Ver en YouTube" : "Ver en Instagram"}</a>` : ""}
+    <div class="pasar"><button data-paso="-1">Anterior</button><button data-paso="1">Siguiente</button></div></div>`;
+  const v = $("#abierto video"); if (v) { v.controls = quieto; play(v); }
+  ventana.scrollTop = 0;
+};
+const pasar = d => { // recorre solo los proyectos del filtro elegido
+  const ve = PROYECTOS.map((_, i) => i).filter(i => !filas[i].hidden);
+  mostrar(ve[(ve.indexOf(actual) + d + ve.length) % ve.length]);
+};
+$("#lista").onclick = e => {
+  const b = e.target.closest(".tarjeta"); if (!b) return;
+  mostrar(+b.dataset.i); ventana.showModal(); document.documentElement.style.overflow = "hidden";
+};
+$("#abierto").onclick = e => { const b = e.target.closest("[data-paso]"); if (b) { pasar(+b.dataset.paso); $(`[data-paso="${b.dataset.paso}"]`).focus({ preventScroll: true }); } };
+$("#cerrar").onclick = () => ventana.close();
+ventana.onclick = e => { if (e.target === ventana) ventana.close(); };
+ventana.onclose = () => { $("#abierto").innerHTML = ""; document.documentElement.style.overflow = ""; };
+ventana.onkeydown = e => { if (e.key === "ArrowRight") pasar(1); if (e.key === "ArrowLeft") pasar(-1); };
+setInterval(() => {
+  const f = document.querySelectorAll("#abierto .foto img"); if (!f.length || quieto) return;
+  const i = [...f].findIndex(x => x.classList.contains("ve"));
+  f[i].classList.remove("ve"); f[(i + 1) % f.length].classList.add("ve");
+}, 2200);
+
+$("#filtros").innerHTML = ["Todo", ...new Set(PROYECTOS.map(p => p.tema))].map((t, i) => `<button aria-pressed="${!i}">${t}</button>`).join("");
+$("#filtros").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  for (const x of $("#filtros").children) x.setAttribute("aria-pressed", x === b);
+  filas.forEach((f, i) => f.hidden = b.textContent !== "Todo" && PROYECTOS[i].tema !== b.textContent);
+};
+
+/* Formatos y marcas */
+$("#lista-formatos").innerHTML = FORMATOS.map(f => `<li><div class="pantalla">${f.clip ? clip(f.clip) : `<img src="img/${f.foto}.jpg" alt="" loading="lazy">`}</div><h3>${f.titulo}</h3><p>${f.texto}</p></li>`).join("");
+$("#lista-marcas").innerHTML = MARCAS.map(m => `<li><img src="img/${m.icono}-crema.svg" alt=""><h3>${m.titulo}</h3><p>${m.texto}</p>${m.marcas.length ? `<p class="nombres">${m.marcas.join(", ")}</p>` : ""}</li>`).join("");
+
+const mirar = new IntersectionObserver(xs => xs.forEach(x => x.isIntersecting ? play(x.target) : x.target.pause()), { threshold: .25 });
+document.querySelectorAll(".formatos video, .grilla video").forEach(v => mirar.observe(v));
+}
+</script>
+</body>
+</html>
