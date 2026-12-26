@@ -470,7 +470,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 abrir($("#btn-faustball2"), GIULI.faustball);
 if (GIULI.portfolio.link) { 
   abrir($("#portfolio"), GIULI.portfolio.link, false);
-  $("#portfolio-bajada").textContent = "Entrá a ver mis proyectos y el contenido que hago.";
+  $("#portfolio-bajada").textContent = "Entrá a ver mis proyectos, de qué hablo y qué marcas busco.";
   $("#portfolio-pie").hidden = false;
 }
 if (GIULI.portfolio.img) $("#portfolio-vista").innerHTML = `<img src="${esc(GIULI.portfolio.img)}" alt="Vista previa de mi portfolio">`;
