@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Giuliana Raggio</title>
 <meta name="description" content="Giuli: deporte, viajes, libros y pelis. Mis redes, mis últimos posteos y cómo trabajar juntos.">
-<meta name="theme-color" content="#ec4f82">
+<meta name="theme-color" content="#f794b5">
 <meta property="og:title" content="Giuliana Raggio">
 <meta property="og:description" content="Mis redes, mis últimos posteos y cómo trabajar juntos.">
 <meta property="og:image" content="img/foto-cafe.webp">
@@ -56,32 +56,24 @@ img { display: block; max-width: 100%; }
 /* ───────── 1 · Portada ───────── */
 .hero {
   position: relative; isolation: isolate; overflow: hidden;
-  background: var(--blanco);
+  background: var(--rosa);
   color: var(--texto); text-align: center;
   padding: calc(18px + env(safe-area-inset-top)) var(--gutter) 0;
   border-radius: 0 0 32px 32px; overflow: hidden;
 }
 .hero__top { display: flex; justify-content: space-between; align-items: center; font: 600 13px/1 var(--sans); }
-.hero__top span { color: var(--rosa-fuerte); }
 .hero__top img { width: 22px; width: 34px; }
-.hero__titulo { margin: 34px 0 0; font: 700 40px/1.08 var(--sans); letter-spacing: -.02em; color: var(--rosa-fuerte); }
-.hero__titulo .ser { font-size: 1.05em; color: var(--mango); text-shadow: var(--sombra-mango); }
+.hero__titulo { margin: 34px 0 0; font: 700 40px/1.08 var(--sans); letter-spacing: -.02em; color: var(--crema); text-shadow: var(--sombra-letra); }
+.hero__titulo .ser { font-size: 1.05em; }
 .hero__bajada { margin: 12px auto 0; max-width: 30ch; font: 400 16px/1.5 var(--sans); text-wrap: balance; }
 /* pantalla dividida: texto arriba sobre el fondo, foto completa a sangre abajo (nada encima) */
 .hero__foto { margin: 24px calc(var(--gutter) * -1) 0; }
 .hero__foto img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 67%; }
 @keyframes titilar { 0%, 62% { opacity: 1; } 63%, 78% { opacity: 0; } 79% { opacity: 1; } }
 .hero__redes { position: relative; z-index: 4; display: flex; justify-content: center; gap: 10px; margin-top: 18px; }
-.hero__redes a { width: 46px; height: 46px; border-radius: 50%; background: var(--rosa-fuerte); display: grid; place-items: center; box-shadow: 0 6px 18px rgba(150,40,80,.28); transition: transform .2s; }
+.hero__redes a { width: 46px; height: 46px; border-radius: 50%; background: var(--crema); display: grid; place-items: center; box-shadow: 0 6px 18px rgba(150,40,80,.28); transition: transform .2s; }
 .hero__redes a:active { transform: scale(.92); }
-.hero__redes svg { width: 22px; height: 22px; fill: var(--crema); }
-/* botón "¿Qué es el faustball?": sticker crema con la pelota */
-.faustball-wrap { position: relative; z-index: 3; display: flex; justify-content: center; margin-top: -26px; }
-.faustball { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px 8px 8px; border-radius: 999px; background: var(--mango); color: var(--texto); text-decoration: none; font: 700 14px/1 var(--sans); box-shadow: 2px 3px 0 var(--texto); transform: rotate(-2deg); transition: transform .2s; }
-.faustball:active { transform: rotate(-2deg) scale(.95); }
-.faustball img { width: 30px; height: 30px; background: var(--crema); border-radius: 50%; padding: 3px; }
-.faustball em { font-style: normal; font-size: 16px; }
-.faustball:focus-visible, .post:focus-visible { outline: 3px solid var(--mango); outline-offset: 3px; border-radius: 12px; }
+.hero__redes svg { width: 22px; height: 22px; fill: var(--rosa-fuerte); }
 
 /* ───────── 2 · Tablero de salidas ───────── */
 .tablero { background: var(--rosa); color: var(--crema); border-radius: 26px; padding: 18px 14px 8px; box-shadow: 0 18px 40px -18px rgba(150,40,80,.6); }
@@ -137,7 +129,8 @@ img { display: block; max-width: 100%; }
 .post__img { position: relative; aspect-ratio: 4 / 5; border-radius: 20px; overflow: hidden; box-shadow: 0 14px 30px -16px rgba(150,40,80,.55); }
 .post__img img { width: 100%; height: 100%; object-fit: cover; }
 .post__img .cap { position: absolute; left: 10px; bottom: 10px; }
-.post__txt { margin: 10px 4px 0; font: 600 14px/1.3 var(--sans); }
+.desliza { margin: 10px 0 0; color: var(--rosa-fuerte); font: 600 14px/1 var(--sans); }
+.mas__titulo { margin: 18px 0 2px; color: var(--rosa-fuerte); font: 700 18px/1.25 var(--sans); text-align: center; }
 .puntos { display: flex; justify-content: center; gap: 6px; margin-top: -4px; }
 .puntos i { width: 7px; height: 7px; border-radius: 99px; background: var(--mango); transition: width .25s, background .25s; }
 .puntos i.on { width: 22px; background: var(--rosa-fuerte); }
@@ -207,7 +200,7 @@ img { display: block; max-width: 100%; }
 
   <!-- 1 · PORTADA -->
   <header class="hero">
-    <div class="hero__top"><span>Giuliana Raggio</span><img src="img/nuevos/flor-rosa-fuerte.png" alt=""></div>
+    <div class="hero__top"><span>Giuliana Raggio</span><img src="img/nuevos/flor-crema.png" alt=""></div>
     <h1 class="hero__titulo">¡Hola! Soy <span class="ser">Giuli</span></h1>
     <p class="hero__bajada">Hago contenido sobre mis hobbies: deporte, viajes, libros y pelis.</p>
     <nav class="hero__redes" aria-label="Redes">
@@ -220,12 +213,12 @@ img { display: block; max-width: 100%; }
       <img src="img/foto-cafe.webp" alt="Giuli sonriendo, apoyada en la mano, en un café" width="1039" height="1385">
     </div>
   </header>
-  <!-- 2 · PORTFOLIO INTERACTIVO (dice «Muy pronto» hasta que GIULI.portfolio tenga link) -->
+  <!-- 2 · PORTFOLIO (dice «Muy pronto» hasta que GIULI.portfolio tenga link) -->
   <section class="sec sec--mango" id="sec-portfolio">
     <div class="sec__head reveal">
       <img class="sec__icono" src="img/nuevos/claqueta-crema.png" alt="">
-      <h2 class="sec__titulo">Mi portfolio <span class="ser">interactivo</span></h2>
-      <p class="sec__bajada" id="portfolio-bajada">Mis proyectos y el contenido que hago. Lo estoy armando.</p>
+      <h2 class="sec__titulo">Mi <span class="ser">portfolio</span></h2>
+      <p class="sec__bajada">Entrá a ver mis proyectos</p>
     </div>
     <a class="porta reveal" id="portfolio">
       <div class="porta__barra" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -239,7 +232,6 @@ img { display: block; max-width: 100%; }
     <div class="sec__head reveal">
       <img class="sec__icono" src="img/nuevos/valija-mango.png" alt="">
       <h2 class="sec__titulo">¿A dónde <span class="ser">viajamos?</span></h2>
-      <p class="sec__bajada">Cada red es un destino distinto. Elegí el tuyo.</p>
     </div>
     <div class="tablero reveal" id="tablero">
       <div class="tablero__head">
@@ -258,7 +250,8 @@ img { display: block; max-width: 100%; }
     <div class="sec__head reveal">
       <img class="sec__icono" src="img/nuevos/corazon-mango.png" alt="">
       <h2 class="sec__titulo">Lo último en <span class="ser">Instagram</span></h2>
-      <p class="sec__bajada">Mis tres posteos más recientes. Deslizá para verlos.</p>
+      <p class="sec__bajada">Mis 3 posteos más recientes</p>
+      <p class="desliza">Deslizá <span aria-hidden="true">→</span></p>
     </div>
     <div class="carril reveal" id="carril"></div>
     <div class="puntos" id="puntos"></div>
@@ -273,22 +266,18 @@ img { display: block; max-width: 100%; }
     <div class="sec__head reveal">
       <img class="sec__icono" src="img/nuevos/estrella-mango.png" alt="">
       <h2 class="sec__titulo">Salí en los <span class="ser">medios</span></h2>
-      <p class="sec__bajada">La nota que nos hicieron por la colectividad alemana en la Fiesta de Colectividades de Rosario.</p>
+      <p class="sec__bajada">La nota que nos hicieron por la colectividad alemana</p>
     </div>
     <div class="pantalla reveal">
       <div class="pantalla__barra">
-        <span class="pantalla__luz"><i></i>Colectividad alemana</span>
+        <span class="pantalla__luz"><i></i>Fiesta de Colectividades</span>
         <span>Rosario · 2026</span>
       </div>
       <div class="pantalla__marco" id="nota-video"></div>
       <div class="tramos" id="tramos" role="tablist" aria-label="Elegí la nota"></div>
     </div>
     <div class="mas reveal">
-      <a class="fila-link" id="btn-faustball2" target="_blank" rel="noopener">
-        <img src="img/nuevos/pelota-mango.png" alt="">
-        <span>¿Qué es el faustball?<small>Reel de Instagram · te lo explico en un minuto</small></span>
-        <em>→</em>
-      </a>
+      <h3 class="mas__titulo">Otras notas que me hicieron</h3>
       <a class="fila-link" id="btn-nota" target="_blank" rel="noopener">
         <img src="img/nuevos/cuaderno-mango.png" alt="">
         <span>La nueva promesa del faustball argentino<small>Nota de prensa · Grafelberg Noticias</small></span>
@@ -355,9 +344,6 @@ const GIULI = {
 
   // Tu portfolio: el link a la web y la imagen de vista previa (guardala en img/).
   portfolio: { link: "portfolio/", img: "portfolio/img/vista-previa.jpg" },
-
-  // El reel que explica tu deporte (botón de la portada).
-  faustball: "https://www.instagram.com/giulianaraggio_/reel/DbojV6whSSN/",
 
   // ÚLTIMOS POSTEOS DE INSTAGRAM: salen de posteos.json, que se actualiza solo.
   // No hace falta tocar nada acá.
@@ -469,10 +455,8 @@ const reloj = () => { $("#reloj").textContent = new Date().toLocaleTimeString("e
 reloj(); setInterval(reloj, 15000);
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-abrir($("#btn-faustball2"), GIULI.faustball);
 if (GIULI.portfolio.link) { 
   abrir($("#portfolio"), GIULI.portfolio.link, false);
-  $("#portfolio-bajada").textContent = "Entrá a ver mis proyectos, de qué hablo y qué marcas busco.";
   $("#portfolio-pie").hidden = false;
 }
 if (GIULI.portfolio.img) $("#portfolio-vista").innerHTML = `<img src="${esc(GIULI.portfolio.img)}" alt="Vista previa de mi portfolio">`;
@@ -485,7 +469,7 @@ function pintarPosteos(lista) {
     const a = document.createElement("a");
     a.className = "post";
     abrir(a, p.link || GIULI.instagram);
-    a.innerHTML = `<div class="post__img"><img src="${esc(p.img)}" alt="${esc(p.titulo)}" loading="lazy"><span class="cap cap--crema">${esc(p.tipo)}</span></div><p class="post__txt">${esc(p.titulo)}</p>`;
+    a.innerHTML = `<div class="post__img"><img src="${esc(p.img)}" alt="${esc(p.titulo)}" loading="lazy"><span class="cap cap--crema">${esc(p.tipo)}</span></div>`;
     carril.appendChild(a);
     puntos.appendChild(document.createElement("i"));
   });
