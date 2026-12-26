@@ -50,26 +50,24 @@ img { display: block; max-width: 100%; }
 /* ───────── 1 · Portada ───────── */
 .hero {
   position: relative; isolation: isolate; overflow: hidden;
-  /* degradé rosa + mango con granulado (el grano va en .hero::after, detrás del texto) */
-  background: radial-gradient(340px 150px at 50% 300px, var(--mango) 0%, #ffcb80 38%, rgba(255,214,176,.75) 62%, rgba(247,148,181,0) 100%), var(--rosa);
+  background: var(--blanco);
   color: var(--texto); text-align: center;
   padding: calc(18px + env(safe-area-inset-top)) var(--gutter) 0;
   border-radius: 0 0 32px 32px; overflow: hidden;
 }
-.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: url(img/grain.webp) 0 0 / 400px; mix-blend-mode: soft-light; opacity: .85; }
 .hero__top { display: flex; justify-content: space-between; align-items: center; font: 600 13px/1 var(--sans); }
 .hero__top img { width: 22px; width: 34px; }
-.hero__titulo { margin: 34px 0 0; font: 700 40px/1.08 var(--sans); letter-spacing: -.02em; color: var(--crema); text-shadow: 0 1px 2px rgba(150,40,80,.5), 0 3px 14px rgba(150,40,80,.45); }
+.hero__titulo { margin: 34px 0 0; font: 700 40px/1.08 var(--sans); letter-spacing: -.02em; color: var(--rosa); text-shadow: var(--sombra-letra); }
 .hero__titulo .ser { font-size: 1.05em; }
-.hero__bajada { margin: 12px auto 0; max-width: 30ch; font: 600 16px/1.5 var(--sans); text-wrap: balance; }
+.hero__bajada { margin: 12px auto 0; max-width: 30ch; font: 400 16px/1.5 var(--sans); text-wrap: balance; }
 /* pantalla dividida: texto arriba sobre el fondo, foto completa a sangre abajo (nada encima) */
 .hero__foto { margin: 24px calc(var(--gutter) * -1) 0; }
 .hero__foto img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 67%; }
 @keyframes titilar { 0%, 62% { opacity: 1; } 63%, 78% { opacity: 0; } 79% { opacity: 1; } }
 .hero__redes { position: relative; z-index: 4; display: flex; justify-content: center; gap: 10px; margin-top: 18px; }
-.hero__redes a { width: 46px; height: 46px; border-radius: 50%; background: var(--crema); display: grid; place-items: center; box-shadow: 0 6px 18px rgba(150,40,80,.28); transition: transform .2s; }
+.hero__redes a { width: 46px; height: 46px; border-radius: 50%; background: var(--rosa); display: grid; place-items: center; box-shadow: 0 6px 18px rgba(150,40,80,.28); transition: transform .2s; }
 .hero__redes a:active { transform: scale(.92); }
-.hero__redes svg { width: 22px; height: 22px; fill: var(--rosa); }
+.hero__redes svg { width: 22px; height: 22px; fill: var(--crema); }
 /* botón "¿Qué es el faustball?": sticker crema con la pelota */
 .faustball-wrap { position: relative; z-index: 3; display: flex; justify-content: center; margin-top: -26px; }
 .faustball { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px 8px 8px; border-radius: 999px; background: var(--mango); color: var(--texto); text-decoration: none; font: 700 14px/1 var(--sans); box-shadow: 2px 3px 0 var(--texto); transform: rotate(-2deg); transition: transform .2s; }
@@ -199,7 +197,7 @@ img { display: block; max-width: 100%; }
 
   <!-- 1 · PORTADA -->
   <header class="hero">
-    <div class="hero__top"><span>Giuliana Raggio</span><img src="img/nuevos/flor-crema.png" alt=""></div>
+    <div class="hero__top"><span>Giuliana Raggio</span><img src="img/nuevos/flor-rosa.png" alt=""></div>
     <h1 class="hero__titulo">¡Hola! Soy <span class="ser">Giuli</span></h1>
     <p class="hero__bajada">Hago contenido sobre mis hobbies: deporte, viajes, libros y pelis.</p>
     <nav class="hero__redes" aria-label="Redes">
