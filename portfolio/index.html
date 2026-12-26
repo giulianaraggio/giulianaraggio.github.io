@@ -118,9 +118,10 @@ dialog::backdrop{background:rgba(50,28,32,.6)}
 .abre:hover .ver{transform:translateX(6px)}
 .formatos .pantalla{transition:transform .3s}
 .formatos .abre:hover .pantalla{transform:translateY(-6px)}
+.formatos .abre{text-align:center}
 .formatos h3{font-size:21px;font-weight:600;margin-top:18px}
-@media(min-width:900px){.formatos ul{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-inline:0;padding-inline:0;overflow:visible}
-  .formatos li:nth-child(even){transform:translateY(36px)}.formatos ul{padding-bottom:36px}}
+.formatos p{max-width:32ch;margin:4px auto 0;font-size:15px;line-height:1.45;text-wrap:balance}
+@media(min-width:900px){.formatos ul{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-inline:0;padding-inline:0;overflow:visible}}
 
 /* Marcas */
 .marcas{background:var(--blanco)}
@@ -227,10 +228,10 @@ const CONTACTO = {
 // Clips del inicio, en orden. El primero queda al centro.
 const RUEDA = ["hola", "gym", "caro", "leer", "fiesta", "compu", "cancha", "avion", "perfume"];
 
-// tipo: lo que se lee debajo del título. temas: uno o más. clip: video/<clip>.mp4 + img/<clip>.jpg · fotos: carrusel · portada: imagen vertical · ancha: imagen horizontal
+// oculto: true lo saca de la página sin borrarlo. tipo: lo que se lee debajo del título. temas: uno o más. clip: video/<clip>.mp4 + img/<clip>.jpg · fotos: carrusel · portada: imagen vertical · ancha: imagen horizontal
 // foco: altura del recorte en la grilla. Los primeros son los que se ven de entrada en "Todo".
 const PROYECTOS = [
-  { titulo: "Dune y la IA", temas: ["Libros y pelis"], tipo: "Reel", clip: "dune",
+  { titulo: "Dune y la IA", temas: ["Cultura"], tipo: "Reel", clip: "dune",
     texto: "Una peli de ciencia ficción para pensar cuánto le dejamos decidir a la inteligencia artificial.",
     link: "https://www.instagram.com/reel/DhJTiELRHRO/" },
   { titulo: "Sin hablar alemán", temas: ["UGC", "Viajes"], tipo: "Video UGC", clip: "sinaleman",
@@ -239,7 +240,7 @@ const PROYECTOS = [
   { titulo: "Modo Competencia, capítulo 1", temas: ["Deporte"], tipo: "Vlog", clip: "competencia",
     texto: "Lo que pasa en la cabeza cuando competís, y si la presión nos frena o nos hace rendir.",
     link: "https://www.instagram.com/reel/DeukcYxsaDH/" },
-  { titulo: "Children of Men", temas: ["Libros y pelis"], tipo: "Reel", clip: "children", foco: "92%",
+  { titulo: "Children of Men", temas: ["Cultura"], tipo: "Reel", clip: "children", foco: "92%",
     texto: "La peli como excusa para hablar de por qué cada vez nacen menos chicos.",
     link: "https://www.instagram.com/reel/DgSXgEcsAdP/" },
   { titulo: "Consumo e influencers", temas: ["Sustentabilidad"], tipo: "Reel", clip: "consumo",
@@ -248,13 +249,13 @@ const PROYECTOS = [
   { titulo: "Lo más caro que tengo", temas: ["Viajes"], tipo: "Reel", clip: "caro",
     texto: "Mis viajes, para responder que lo más caro que tengo son las experiencias.",
     link: "https://www.instagram.com/reel/DehyO8pslTt/" },
-  { titulo: "Influenciarte a leer", temas: ["Libros y pelis", "Sustentabilidad"], tipo: "Carrusel", fotos: ["leer-1", "leer-2", "leer-3"],
+  { titulo: "Influenciarte a leer", temas: ["Cultura", "Sustentabilidad"], tipo: "Carrusel", fotos: ["leer-1", "leer-2", "leer-3"],
     texto: "Tres cosas a las que sí quiero influenciar: leer, cuidar lo que consumimos y animarse a probar.",
     link: "https://www.instagram.com/p/DgsWlG3kSM2/" },
   { titulo: "Animarse a hablar alemán", temas: ["UGC"], tipo: "Video UGC", clip: "aleman",
     texto: "Junto a Patri, de Alemán Online. Mi respuesta a los comentarios sobre mi alemán: hablar un idioma es animarse.",
     link: "https://www.instagram.com/reel/DgNNVc-Md8-/" },
-  { titulo: "Un día conmigo", temas: ["Vida diaria"], tipo: "Vlog", clip: "vlog", foco: "15%",
+  { oculto: true, titulo: "Un día conmigo", temas: [], tipo: "Vlog", clip: "vlog", foco: "15%",
     texto: "Desayuno, partido, computadora y cumple de papá. Un día entero, sin filtro.",
     link: "https://www.instagram.com/reel/DeXE29-xCZS/" },
   { titulo: "Modo Competencia, capítulo 2", temas: ["Deporte"], tipo: "Vlog", clip: "cap2",
@@ -263,28 +264,28 @@ const PROYECTOS = [
   { titulo: "Finde en Suiza", temas: ["Viajes"], tipo: "Vlog", ancha: "suiza",
     texto: "Ruta, montañas y un torneo de faustball, contado con más tiempo.",
     link: "https://www.youtube.com/watch?v=qc2Xuh8Mx7w" },
-  { titulo: "Elegir tu vida", temas: ["Libros y pelis"], tipo: "Reel", clip: "rizoma",
+  { titulo: "Elegir tu vida", temas: ["Cultura"], tipo: "Reel", clip: "rizoma",
     texto: "La biblioteca de la medianoche y todas las vidas que no vivimos.",
     link: "https://www.instagram.com/reel/DgIE2_IMXrw/" },
   { titulo: "Rosario al World Tour", temas: ["Deporte"], tipo: "Reel", clip: "worldtour", foco: "15%",
     texto: "Mi historia en el faustball, contada con caricaturas.",
     link: "https://www.instagram.com/p/DezvL7pMMbY/" },
-  { titulo: "Ella es Giuli", temas: ["Vida diaria"], tipo: "Reel", clip: "hola",
+  { oculto: true, titulo: "Ella es Giuli", temas: [], tipo: "Reel", clip: "hola",
     texto: "Mi presentación para las marcas con las que me gustaría trabajar.",
     link: "https://www.instagram.com/reel/DgC3hr2x2Kb/" },
   { titulo: "Modo Competencia, capítulo 3", temas: ["Deporte"], tipo: "Vlog", clip: "cap3",
     texto: "Qué nos motiva de verdad y por qué disfrutar también es una ventaja.",
     link: "https://www.instagram.com/reel/DfUjvcashkG/" },
-  { titulo: "Verity", temas: ["Libros y pelis"], tipo: "Reel", portada: "verity", foco: "30%",
+  { titulo: "Verity", temas: ["Cultura"], tipo: "Reel", portada: "verity", foco: "30%",
     texto: "Un thriller que leí en tres horas y que ahora llega al cine.",
     link: "https://www.instagram.com/reel/Dd96A27MURx/" },
-  { titulo: "Calendario de adviento", temas: ["Vida diaria"], tipo: "Reel", clip: "adviento",
+  { titulo: "Calendario de adviento", temas: ["Cultura"], tipo: "Reel", clip: "adviento",
     texto: "De dónde viene el Adventskalender y qué nos dice sobre saber esperar.",
     link: "https://www.instagram.com/reel/Dg6AGd0xqTq/" },
   { titulo: "Armando la valija", temas: ["Viajes", "Deporte"], tipo: "Vlog", clip: "valija",
     texto: "Lo que lleva una deportista cuando viaja dos semanas a competir.",
     link: "https://www.instagram.com/reel/De_84QzMmaO/" },
-  { titulo: "Mi relación con la comida", temas: ["Sustentabilidad"], tipo: "Carrusel", fotos: ["comida-1", "comida-2", "comida-3"],
+  { oculto: true, titulo: "Mi relación con la comida", temas: ["Sustentabilidad"], tipo: "Carrusel", fotos: ["comida-1", "comida-2", "comida-3"],
     texto: "Cómo cambió mi relación con la comida y lo que aprendí a disfrutar.",
     link: "https://www.instagram.com/p/DfzkkvZAG5R/" },
   { titulo: "Aprender de Eileen Gu", temas: ["Deporte"], tipo: "Carrusel", fotos: ["eileen-1", "eileen-2", "eileen-3"],
@@ -293,7 +294,7 @@ const PROYECTOS = [
   { titulo: "Comida alemana", temas: ["Viajes"], tipo: "Reel", clip: "colectividades",
     texto: "Un recorrido por la comida alemana en la Fiesta de Colectividades de Rosario.",
     link: "https://www.instagram.com/reel/Df2Sr0hxPnP/" },
-  { titulo: "Navidad con Krampus", temas: ["Vida diaria", "Viajes"], tipo: "Reel", clip: "krampus",
+  { titulo: "Navidad con Krampus", temas: ["Viajes", "Cultura"], tipo: "Reel", clip: "krampus",
     texto: "Mercados navideños, el Krampus y lo que significa la Navidad en cada lugar.",
     link: "https://www.instagram.com/reel/DgbFW7uRAjH/" },
   { titulo: "Seis meses en Europa", temas: ["Viajes"], tipo: "Carrusel", fotos: ["europa-1", "europa-2", "europa-3"],
@@ -302,13 +303,13 @@ const PROYECTOS = [
   { titulo: "Unboxing para Chile", temas: ["Viajes", "Deporte"], tipo: "Vlog", clip: "unboxing",
     texto: "Todo lo que compré para irme dos semanas a competir, libros incluidos.",
     link: "https://www.instagram.com/reel/De4WcGQMyCy/" },
-  { titulo: "Favoritos de noviembre", temas: ["Libros y pelis"], tipo: "Carrusel", fotos: ["noviembre-1", "noviembre-2", "noviembre-3"],
+  { titulo: "Favoritos de noviembre", temas: ["Cultura"], tipo: "Carrusel", fotos: ["noviembre-1", "noviembre-2", "noviembre-3"],
     texto: "Lo que leí y miré en el mes, con mi puntaje.",
     link: "https://www.instagram.com/p/Dg0hyssGIdL/" },
   { titulo: "18 años de faustball", temas: ["Deporte"], tipo: "Carrusel", fotos: ["faustball-1", "faustball-2", "faustball-3"],
     texto: "Mi historia con el faustball en fotos, desde chiquita hasta hoy.",
     link: "https://www.instagram.com/p/De9kmhHEfEe/" },
-  { titulo: "Cultura alemana", temas: ["Viajes"], tipo: "Carrusel", fotos: ["alemania-1", "alemania-2", "alemania-3"],
+  { titulo: "Cultura alemana", temas: ["Viajes", "Cultura"], tipo: "Carrusel", fotos: ["alemania-1", "alemania-2", "alemania-3"],
     texto: "Pan y queso, domingos en silencio y reciclaje, a un año de volver.",
     link: "https://www.instagram.com/p/DeM_FL6FubL/" },
   { titulo: "Empezar el gym", temas: ["Deporte"], tipo: "Carrusel", fotos: ["gymcarrusel-1", "gymcarrusel-2", "gymcarrusel-3"],
@@ -317,63 +318,63 @@ const PROYECTOS = [
   { titulo: "Del campo al idioma", temas: ["Deporte"], tipo: "Reel", portada: "campo", foco: "45%",
     texto: "Una alianza entre un club y una escuela de alemán de Rosario para unir deporte e idioma.",
     link: "https://www.instagram.com/reel/DcUM0PNB66j/" },
-  { titulo: "Cosas que no me importan", temas: ["Vida diaria", "Sustentabilidad"], tipo: "Carrusel", fotos: ["noimporta-1", "noimporta-2", "noimporta-3"],
+  { titulo: "Cosas que no me importan", temas: ["Sustentabilidad"], tipo: "Carrusel", fotos: ["noimporta-1", "noimporta-2", "noimporta-3"],
     texto: "Comprar ropa nueva, tener lo último de todo y otras cosas a las que no les doy energía.",
     link: "https://www.instagram.com/p/DeeyirckYjb/" },
   { titulo: "Apps para Chile", temas: ["Viajes"], tipo: "Carrusel", fotos: ["chile-1", "chile-2", "chile-3"],
     texto: "Las apps que conviene bajar antes de salir, ordenadas por categoría.",
     link: "https://www.instagram.com/p/Dej_BHcmUSm/" },
-  { titulo: "Lo que odia un deportista", temas: ["Deporte"], tipo: "Carrusel", fotos: ["deportistas-1", "deportistas-2", "deportistas-3"],
+  { oculto: true, titulo: "Lo que odia un deportista", temas: ["Deporte"], tipo: "Carrusel", fotos: ["deportistas-1", "deportistas-2", "deportistas-3"],
     texto: "Lo que nadie te cuenta de ser deportista.",
     link: "https://www.instagram.com/p/DeRwrsSEVq5/" },
-  { titulo: "Hablar en público", temas: ["Vida diaria"], tipo: "Reel", clip: "publico",
+  { oculto: true, titulo: "Hablar en público", temas: [], tipo: "Reel", clip: "publico",
     texto: "Lo que me sirve a mí para pararme frente a la gente.",
     link: "https://www.instagram.com/reel/DfM3JanMIU-/" },
-  { titulo: "Favoritos de septiembre", temas: ["Libros y pelis"], tipo: "Carrusel", fotos: ["septiembre"],
+  { titulo: "Favoritos de septiembre", temas: ["Cultura"], tipo: "Carrusel", fotos: ["septiembre"],
     texto: "Hitchcock, Dune y cuentos de Mariana Enriquez.",
     link: "https://www.instagram.com/p/DeAX7famXKF/" },
-  { titulo: "Favoritos de agosto", temas: ["Libros y pelis"], tipo: "Carrusel", fotos: ["agosto"],
+  { titulo: "Favoritos de agosto", temas: ["Cultura"], tipo: "Carrusel", fotos: ["agosto"],
     texto: "Pelis viejas que tienen más conflicto que muchas actuales.",
     link: "https://www.instagram.com/p/DcmHKmSmWr8/" },
-  { titulo: "La vida a los 20", temas: ["Vida diaria"], tipo: "Carrusel", fotos: ["vida20-1", "vida20-2", "vida20-3"],
+  { oculto: true, titulo: "La vida a los 20", temas: [], tipo: "Carrusel", fotos: ["vida20-1", "vida20-2", "vida20-3"],
     texto: "Está bien cambiar de carrera, de planes y de idea.",
     link: "https://www.instagram.com/p/DfXaT63Edox/" },
-  { titulo: "Soy Giuli", temas: ["Vida diaria"], tipo: "Carrusel", fotos: ["presentacion-1", "presentacion-2", "presentacion-3"],
+  { oculto: true, titulo: "Soy Giuli", temas: [], tipo: "Carrusel", fotos: ["presentacion-1", "presentacion-2", "presentacion-3"],
     texto: "Comunicación, faustball, idiomas y seis meses en Alemania.",
     link: "https://www.instagram.com/p/DfPyPZ5kcAt/" },
-  { titulo: "Mi 2026 en 10 momentos", temas: ["Vida diaria"], tipo: "Carrusel", fotos: ["wrapped-1", "wrapped-2", "wrapped-3"],
+  { oculto: true, titulo: "Mi 2026 en 10 momentos", temas: [], tipo: "Carrusel", fotos: ["wrapped-1", "wrapped-2", "wrapped-3"],
     texto: "Mi año en formato wrapped.",
     link: "https://www.instagram.com/p/Dg2eXyQgvCO/" },
-  { titulo: "La Giuli de chiquita", temas: ["Vida diaria"], tipo: "Carrusel", fotos: ["chiquita-1", "chiquita-2", "chiquita-3"],
+  { oculto: true, titulo: "La Giuli de chiquita", temas: [], tipo: "Carrusel", fotos: ["chiquita-1", "chiquita-2", "chiquita-3"],
     texto: "Le respondo a mi yo de chica qué fue de nosotras.",
     link: "https://www.instagram.com/p/DeUMfC0kcFO/" },
   { titulo: "Una semana en España", temas: ["Viajes"], tipo: "Vlog", ancha: "espana",
     texto: "Valencia, Madrid y Toledo.",
     link: "https://www.youtube.com/watch?v=KmIp2zwScFI" },
-  { titulo: "Hábitos a los 24", temas: ["Vida diaria"], tipo: "Reel", portada: "habitos", foco: "15%",
+  { oculto: true, titulo: "Hábitos a los 24", temas: [], tipo: "Reel", portada: "habitos", foco: "15%",
     texto: "Los que me salen y los que todavía me cuestan.",
     link: "https://www.instagram.com/reel/DePlMhpMNza/" },
-  { titulo: "Empezar a crear contenido", temas: ["Vida diaria"], tipo: "Carrusel", fotos: ["contenido"],
+  { oculto: true, titulo: "Empezar a crear contenido", temas: [], tipo: "Carrusel", fotos: ["contenido"],
     texto: "Tu primer post no tiene que ser bueno. Tiene que existir.",
     link: "https://www.instagram.com/p/Dezny4jEaSx/" },
-  { titulo: "Comunicación y datos", temas: ["Vida diaria"], tipo: "Carrusel", fotos: ["datos-1", "datos-2", "datos-3"],
+  { oculto: true, titulo: "Comunicación y datos", temas: [], tipo: "Carrusel", fotos: ["datos-1", "datos-2", "datos-3"],
     texto: "Por qué comunicación y análisis de datos se complementan.",
     link: "https://www.instagram.com/p/DfH-pctkZJQ/" },
-  { titulo: "Estudiar Comunicación", temas: ["Vida diaria"], tipo: "Carrusel", fotos: ["comunicacion-1", "comunicacion-2", "comunicacion-3"],
+  { oculto: true, titulo: "Estudiar Comunicación", temas: [], tipo: "Carrusel", fotos: ["comunicacion-1", "comunicacion-2", "comunicacion-3"],
     texto: "Para quienes están eligiendo carrera, con humor.",
     link: "https://www.instagram.com/p/DerWivjEdiV/" },
-  { titulo: "Al día con la facu", temas: ["Vida diaria"], tipo: "Carrusel", fotos: ["facu"],
+  { oculto: true, titulo: "Al día con la facu", temas: [], tipo: "Carrusel", fotos: ["facu"],
     texto: "Cinco consejos para ponerte al día.",
     link: "https://www.instagram.com/p/DemPNIKEW_q/" }
-];
+].filter(p => !p.oculto);
 
-const TEMAS = ["Deporte", "Viajes", "Libros y pelis", "Sustentabilidad", "UGC", "Vida diaria"];
+const TEMAS = ["Deporte", "Viajes", "Cultura", "Sustentabilidad", "UGC"];
 
 // ver: qué proyectos se abren al tocar la tarjeta
 const FORMATOS = [
-  { titulo: "Reels", texto: "Hablo a cámara de lo que leo, lo que miro y lo que me pregunto: pelis, libros, deporte, idiomas y lo que consumimos.", clip: "rizoma", ver: p => p.tipo === "Reel" },
-  { titulo: "Vlogs", texto: "Te llevo conmigo a mis viajes, a los torneos y a mis días comunes.", clip: "fiesta", ver: p => p.tipo === "Vlog" },
-  { titulo: "Videos UGC", texto: "Muestro productos y servicios como los uso en mi vida, contados con mis palabras.", clip: "perfume", ver: p => p.temas.includes("UGC") }
+  { titulo: "Reels", texto: "Libros, pelis, deporte y preguntas sobre cómo vivimos.", clip: "rizoma", ver: p => p.tipo === "Reel" },
+  { titulo: "Vlogs", texto: "Mis viajes y torneos, contados desde adentro.", clip: "fiesta", ver: p => p.tipo === "Vlog" },
+  { titulo: "Videos UGC", texto: "Productos y servicios, mostrados como los uso yo.", clip: "perfume", ver: p => p.temas.includes("UGC") }
 ];
 
 // busco: qué tipo de marcas busca Giuli. Siempre cuatro palabras cortas, así todas las tarjetas tienen dos renglones
