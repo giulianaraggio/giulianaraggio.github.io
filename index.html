@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Giuliana Raggio</title>
 <meta name="description" content="Giuli: deporte, viajes, libros y pelis. Mis redes, mi último video y cómo trabajar juntos.">
-<meta name="theme-color" content="#e8426e">
+<meta name="theme-color" content="#f794b5">
 <meta property="og:title" content="Giuliana Raggio">
 <meta property="og:description" content="Mis redes, mi último video y cómo trabajar juntos.">
 <meta property="og:image" content="img/foto-cafe.webp">
-<link rel="icon" href="img/flor-fucsia.png">
+<link rel="icon" href="img/nuevos/flor-rosa.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
@@ -17,9 +17,10 @@
 /* ───────── Identidad Giuliana Raggio (tokens del sistema de diseño) ───────── */
 :root {
   color-scheme: light;
-  --crema: #fff1ea; --petalo: #f7a8c0; --fucsia: #e8426e;
-  --mandarina: #ff8533; --mango: #ffc25e; --berry: #7a2342;
-  --sombra-dura: 2px 2px 0 #7a2342;
+  --crema: #fff1ea; --rosa: #f794b5; --mango: #ffc25e; --blanco: #fff;
+  --texto: #4a3b3d; /* solo para letra chica: el rosa no se lee en ese tamaño */
+  --sombra-letra: 0 1px 2px rgba(150,40,80,.45), 0 3px 12px rgba(150,40,80,.3);
+  --sombra-objeto: 0 4px 8px rgba(150,40,80,.14), 0 14px 32px rgba(150,40,80,.2);
   --sans: Poppins, "Helvetica Neue", Arial, sans-serif;
   --serif: "DM Serif Display", Georgia, serif;
   --gutter: 20px;
@@ -27,177 +28,162 @@
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 body {
-  margin: 0; font-family: var(--sans); color: var(--berry);
-  /* fondo suave rosa + durazno con grano, nunca color liso */
-  background: radial-gradient(120% 60% at 0% 0%, #ffd9cf 0%, transparent 60%),
-              radial-gradient(120% 70% at 100% 100%, #fdd3e0 0%, transparent 60%), var(--crema);
-  background-attachment: fixed;
-}
-body::before { /* grano suave, solo sobre el fondo (nunca encima de fotos) */
-  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
-  background: url(img/grain.webp) 0 0 / 400px; mix-blend-mode: overlay; opacity: .22;
+  margin: 0; font-family: var(--sans); color: var(--texto);
+  background: var(--crema);
 }
 a { color: inherit; }
 img { display: block; max-width: 100%; }
 .app { max-width: 460px; margin: 0 auto; overflow-x: clip; position: relative; z-index: 1; }
 .ser { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: 0; }
 .cap { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; font: 700 12px/1 var(--sans); padding: 7px 12px 6px; white-space: nowrap; }
-.cap--mango { background: var(--mango); color: var(--berry); }
-.cap--petalo { background: var(--petalo); color: var(--berry); }
-.cap--crema { background: var(--crema); color: var(--berry); }
-.cap--fucsia { background: var(--fucsia); color: var(--crema); }
+.cap--mango { background: var(--mango); color: var(--texto); }
+.cap--petalo { background: var(--crema); color: var(--texto); }
+.cap--crema { background: var(--crema); color: var(--texto); }
 .sec { padding: 56px var(--gutter) 0; }
 .sec__head { text-align: center; margin: 0 auto 22px; }
-.sec__titulo { margin: 0; font: 700 26px/1.15 var(--sans); letter-spacing: -.015em; text-wrap: balance; }
-.sec__titulo .ser { color: var(--fucsia); font-size: 1.12em; }
-.sec__bajada { margin: 8px auto 0; max-width: 32ch; font: 300 15px/1.5 var(--sans); text-wrap: pretty; }
+.sec__titulo { margin: 0; color: var(--rosa); text-shadow: var(--sombra-letra); font: 700 29px/1.15 var(--sans); letter-spacing: -.015em; text-wrap: balance; }
+.sec__titulo .ser { font-size: 1.05em; }
+.sec__bajada { margin: 8px auto 0; max-width: 32ch; font: 400 15px/1.5 var(--sans); text-wrap: pretty; }
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
 .reveal.in { opacity: 1; transform: none; }
 
 /* ───────── 1 · Portada ───────── */
 .hero {
   position: relative; isolation: isolate; overflow: hidden;
-  background: url(img/CCAAR-5.webp) center top / 100% auto no-repeat, var(--fucsia);
-  color: var(--crema); text-align: center;
+  background: var(--blanco);
+  color: var(--texto); text-align: center;
   padding: calc(18px + env(safe-area-inset-top)) var(--gutter) 0;
   border-radius: 0 0 32px 32px; overflow: hidden;
 }
-.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: url(img/grain.webp) 0 0 / 400px; mix-blend-mode: overlay; opacity: .12; }
-.hero__top { display: flex; justify-content: space-between; align-items: center; font: 600 13px/1 var(--sans); text-shadow: var(--sombra-dura); }
-.hero__top img { width: 22px; filter: drop-shadow(1.5px 1.5px 0 var(--berry)); }
-.hero__titulo { margin: 34px 0 0; font: 700 40px/1.08 var(--sans); letter-spacing: -.02em; text-shadow: 3px 3px 0 var(--berry); }
-.hero__titulo .ser { color: var(--mango); font-size: 1.18em; }
-.hero__bajada { margin: 12px auto 0; max-width: 30ch; font: 400 16px/1.5 var(--sans); text-shadow: var(--sombra-dura); text-wrap: balance; }
+.hero__top { display: flex; justify-content: space-between; align-items: center; font: 600 13px/1 var(--sans); }
+.hero__top img { width: 22px; width: 34px; }
+.hero__titulo { margin: 34px 0 0; font: 700 40px/1.08 var(--sans); letter-spacing: -.02em; color: var(--rosa); text-shadow: var(--sombra-letra); }
+.hero__titulo .ser { font-size: 1.05em; }
+.hero__bajada { margin: 12px auto 0; max-width: 30ch; font: 400 16px/1.5 var(--sans); text-wrap: balance; }
 /* pantalla dividida: texto arriba sobre el fondo, foto completa a sangre abajo (nada encima) */
 .hero__foto { margin: 24px calc(var(--gutter) * -1) 0; }
 .hero__foto img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 67%; }
 @keyframes titilar { 0%, 62% { opacity: 1; } 63%, 78% { opacity: 0; } 79% { opacity: 1; } }
 .hero__redes { position: relative; z-index: 4; display: flex; justify-content: center; gap: 10px; margin-top: 18px; }
-.hero__redes a { width: 46px; height: 46px; border-radius: 50%; background: var(--crema); display: grid; place-items: center; box-shadow: 0 6px 18px rgba(122,35,66,.28); transition: transform .2s; }
+.hero__redes a { width: 46px; height: 46px; border-radius: 50%; background: var(--rosa); display: grid; place-items: center; box-shadow: 0 6px 18px rgba(150,40,80,.28); transition: transform .2s; }
 .hero__redes a:active { transform: scale(.92); }
-.hero__redes svg { width: 22px; height: 22px; fill: var(--berry); }
+.hero__redes svg { width: 22px; height: 22px; fill: var(--crema); }
 /* botón "¿Qué es el faustball?": sticker crema con la pelota */
 .faustball-wrap { position: relative; z-index: 3; display: flex; justify-content: center; margin-top: -26px; }
-.faustball { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px 8px 8px; border-radius: 999px; background: var(--mango); color: var(--berry); text-decoration: none; font: 700 14px/1 var(--sans); box-shadow: 2px 3px 0 var(--berry); transform: rotate(-2deg); transition: transform .2s; }
+.faustball { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px 8px 8px; border-radius: 999px; background: var(--mango); color: var(--texto); text-decoration: none; font: 700 14px/1 var(--sans); box-shadow: 2px 3px 0 var(--texto); transform: rotate(-2deg); transition: transform .2s; }
 .faustball:active { transform: rotate(-2deg) scale(.95); }
 .faustball img { width: 30px; height: 30px; background: var(--crema); border-radius: 50%; padding: 3px; }
 .faustball em { font-style: normal; font-size: 16px; }
-.faustball:focus-visible, .libro:focus-visible, .post:focus-visible { outline: 3px solid var(--mango); outline-offset: 3px; border-radius: 12px; }
+.faustball:focus-visible, .post:focus-visible { outline: 3px solid var(--mango); outline-offset: 3px; border-radius: 12px; }
 
 /* ───────── 2 · Tablero de salidas ───────── */
-.tablero { background: var(--berry); color: var(--crema); border-radius: 26px; padding: 18px 14px 8px; box-shadow: 0 18px 40px -18px rgba(122,35,66,.6); }
-.tablero__head { display: flex; align-items: center; justify-content: space-between; padding: 0 4px 14px; border-bottom: 1.5px dashed rgba(255,241,234,.28); }
+.tablero { background: var(--rosa); color: var(--crema); border-radius: 26px; padding: 18px 14px 8px; box-shadow: 0 18px 40px -18px rgba(150,40,80,.6); }
+.tablero__head { display: flex; align-items: center; justify-content: space-between; padding: 0 4px 14px; border-bottom: 1.5px dashed rgba(255,241,234,.75); }
 .tablero__head-izq { display: flex; align-items: center; gap: 10px; }
 .tablero__head img { width: 34px; }
 .tablero__nombre { font: 700 18px/1 var(--sans); letter-spacing: .14em; }
-.tablero__sub { font: 400 11px/1 var(--sans); color: var(--petalo); margin-top: 5px; letter-spacing: .02em; }
-.reloj { font: 600 15px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--mango); letter-spacing: .06em; }
-.vuelo { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px 10px; padding: 14px 4px; text-decoration: none; border-bottom: 1.5px dashed rgba(255,241,234,.18); -webkit-tap-highlight-color: transparent; border-radius: 12px; transition: background .2s; }
+.tablero__sub { font: 600 12px/1 var(--sans); color: var(--texto); margin-top: 5px; letter-spacing: .02em; }
+.reloj { font: 600 15px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--texto); letter-spacing: .06em; }
+.vuelo { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px 10px; padding: 14px 4px; text-decoration: none; border-bottom: 1.5px dashed rgba(255,241,234,.55); -webkit-tap-highlight-color: transparent; border-radius: 12px; transition: background .2s; }
 .vuelo:last-child { border-bottom: 0; }
 .vuelo:active { background: rgba(255,241,234,.08); }
 .flap { display: flex; gap: 2px; }
 .flap span {
   position: relative; width: 18px; height: 28px; border-radius: 4px;
-  background: linear-gradient(#5f1a33 0 50%, #561730 50% 100%);
-  font: 600 17px/28px ui-monospace, "SF Mono", Menlo, Consolas, monospace; text-align: center; color: var(--crema);
+  background: var(--crema);
+  font: 600 17px/28px ui-monospace, "SF Mono", Menlo, Consolas, monospace; text-align: center; color: var(--texto);
 }
-.flap span::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(0,0,0,.35); }
+.flap span::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(150,40,80,.18); }
 .flap span.flip { animation: flip .09s ease-in; }
 @keyframes flip { 0% { transform: scaleY(1); } 50% { transform: scaleY(.15); } 100% { transform: scaleY(1); } }
-.vuelo__info { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font: 400 13px/1.35 var(--sans); color: var(--petalo); }
-.vuelo__info b { color: var(--crema); font-weight: 600; }
-.vuelo__flecha { font: 600 13px/1 var(--sans); color: var(--crema); white-space: nowrap; }
-.punto { width: 7px; height: 7px; border-radius: 50%; background: var(--berry); animation: titilar 1.2s steps(1) infinite; }
+.vuelo__info { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font: 400 13px/1.35 var(--sans); color: var(--texto); }
+.vuelo__info b { color: var(--texto); font-weight: 600; }
+.vuelo__flecha { font: 700 13px/1 var(--sans); color: var(--texto); white-space: nowrap; }
+.punto { width: 7px; height: 7px; border-radius: 50%; background: var(--texto); animation: titilar 1.2s steps(1) infinite; }
 
 /* ───────── 3 · Último video ───────── */
-.pantalla { background: var(--berry); border-radius: 26px; padding: 12px; box-shadow: 0 18px 40px -18px rgba(122,35,66,.6); }
-.pantalla__barra { display: flex; align-items: center; justify-content: space-between; padding: 2px 6px 12px; color: var(--crema); font: 600 12px/1 var(--sans); }
+.pantalla { background: var(--rosa); border-radius: 26px; padding: 12px; box-shadow: 0 18px 40px -18px rgba(150,40,80,.6); }
+.pantalla__barra { display: flex; align-items: center; justify-content: space-between; padding: 2px 6px 12px; color: var(--texto); font: 600 12px/1 var(--sans); }
 .pantalla__luz { display: inline-flex; align-items: center; gap: 7px; }
-.pantalla__luz i { width: 8px; height: 8px; border-radius: 50%; background: var(--mango); box-shadow: 0 0 0 3px rgba(255,194,94,.25); }
-.pantalla__marco { position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #561730; }
-.previa { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; cursor: pointer; background: #561730; }
+.pantalla__luz i { width: 8px; height: 8px; border-radius: 50%; background: var(--mango); box-shadow: 0 0 0 3px rgba(255,241,234,.6); }
+.pantalla__marco { position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: var(--crema); }
+.previa { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; cursor: pointer; background: var(--crema); }
 .previa img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .previa__play { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: var(--mango); display: grid; place-items: center; box-shadow: 0 8px 20px rgba(0,0,0,.35); }
-.previa__play svg { width: 30px; height: 30px; fill: var(--berry); margin-left: 3px; }
+.previa__play svg { width: 30px; height: 30px; fill: var(--texto); margin-left: 3px; }
 .pantalla__marco iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .tramos { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 2px 2px; }
 .tramo { display: inline-flex; align-items: baseline; gap: 6px; min-height: 40px; padding: 10px 14px; border: 0; border-radius: 999px; background: rgba(255,241,234,.12); color: var(--crema); font: 600 13px/1 var(--sans); cursor: pointer; transition: background .2s; -webkit-tap-highlight-color: transparent; }
-.tramo small { font: 300 11px/1 var(--sans); opacity: .85; }
-.tramo[aria-selected="true"] { background: var(--mango); color: var(--berry); }
+.tramo small { font: 400 11px/1 var(--sans); opacity: .85; }
+.tramo[aria-selected="true"] { background: var(--mango); color: var(--texto); }
 .mas { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
-.fila-link { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 18px; background: rgba(255,241,234,.75); text-decoration: none; box-shadow: 0 8px 22px -14px rgba(122,35,66,.5); }
+.fila-link { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 18px; background: rgba(255,241,234,.75); text-decoration: none; box-shadow: 0 8px 22px -14px rgba(150,40,80,.5); }
 .fila-link img { width: 36px; flex: none; }
 .fila-link span { flex: 1; font: 600 14px/1.3 var(--sans); }
-.fila-link small { display: block; font: 300 12px/1.3 var(--sans); }
+.fila-link small { display: block; font: 400 12px/1.3 var(--sans); }
 .fila-link em { font-style: normal; font-size: 18px; }
 
 /* ───────── 4 · Destacados de Instagram ───────── */
 .carril { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px var(--gutter) 18px; margin: 0 calc(var(--gutter) * -1); scrollbar-width: none; }
 .carril::-webkit-scrollbar { display: none; }
 .post { flex: 0 0 72%; scroll-snap-align: center; text-decoration: none; }
-.post__img { position: relative; aspect-ratio: 4 / 5; border-radius: 20px; overflow: hidden; box-shadow: 0 14px 30px -16px rgba(122,35,66,.55); }
+.post__img { position: relative; aspect-ratio: 4 / 5; border-radius: 20px; overflow: hidden; box-shadow: 0 14px 30px -16px rgba(150,40,80,.55); }
 .post__img img { width: 100%; height: 100%; object-fit: cover; }
 .post__img .cap { position: absolute; left: 10px; bottom: 10px; }
 .post__txt { margin: 10px 4px 0; font: 600 14px/1.3 var(--sans); }
 .puntos { display: flex; justify-content: center; gap: 6px; margin-top: -4px; }
-.puntos i { width: 7px; height: 7px; border-radius: 99px; background: var(--petalo); transition: width .25s, background .25s; }
-.puntos i.on { width: 22px; background: var(--fucsia); }
+.puntos i { width: 7px; height: 7px; border-radius: 99px; background: var(--rosa); transition: width .25s, background .25s; }
+.puntos i.on { width: 22px; background: var(--rosa); }
 .btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; border-radius: 999px; font: 700 15px/1 var(--sans); text-decoration: none; border: 0; cursor: pointer; width: 100%; transition: transform .15s; }
 .btn:active { transform: scale(.97); }
-.btn--berry { background: var(--berry); color: var(--crema); }
-.btn--fucsia { background: var(--fucsia); color: var(--crema); }
-.btn--mango { background: var(--mango); color: var(--berry); }
-.btn--borde { background: transparent; color: var(--berry); box-shadow: inset 0 0 0 2px var(--berry); }
+.btn--fucsia { background: var(--rosa); color: var(--texto); }
+.btn--mango { background: var(--mango); color: var(--texto); }
+.btn--borde { background: transparent; color: var(--texto); background: var(--blanco); box-shadow: inset 0 0 0 2px var(--rosa); }
 .btn svg { width: 18px; height: 18px; fill: currentColor; }
 .ver-perfil { margin-top: 18px; }
 
-/* ───────── 5 · Últimas lecturas (Goodreads): tres libros sobre un estante ───────── */
-.estante { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: end; padding: 0 6px 16px; }
-.estante::after { content: ""; position: absolute; left: -4px; right: -4px; bottom: 0; height: 14px; border-radius: 6px; background: linear-gradient(var(--berry), #5f1a33); box-shadow: 0 12px 22px -10px rgba(122,35,66,.6); }
-.libro { display: block; text-decoration: none; position: relative; z-index: 1; }
-.libro__tapa { aspect-ratio: 2 / 3; border-radius: 4px 10px 10px 4px; overflow: hidden; background: var(--petalo); box-shadow: inset 4px 0 0 rgba(0,0,0,.18), 0 10px 18px -8px rgba(122,35,66,.55); transition: transform .25s; }
-.libro__tapa img { width: 100%; height: 100%; object-fit: cover; }
-.libro:nth-child(2) .libro__tapa { transform: translateY(-6px); }
-.libro:active .libro__tapa { transform: translateY(-10px) rotate(-1.5deg); }
-.fichas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 12px 6px 0; }
-.ficha { min-width: 0; }
-.ficha b { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font: 600 13px/1.25 var(--sans); }
-.ficha small { display: block; margin-top: 4px; font: 300 12px/1.3 var(--sans); }
-.fecha { display: block; margin-top: 5px; font: 600 12px/1.2 var(--sans); color: var(--fucsia); }
-.estrellas { display: block; margin-top: 5px; font-size: 13px; letter-spacing: 1px; line-height: 1; color: var(--fucsia); }
-.estrellas i { font-style: normal; color: var(--petalo); }
+/* ───────── 5 · Portfolio: tarjeta con vista previa ───────── */
+.porta { display: block; text-decoration: none; background: var(--rosa); border-radius: 26px; padding: 12px; box-shadow: var(--sombra-objeto); transition: transform .2s; }
+.porta:active { transform: scale(.98); }
+.porta:focus-visible { outline: 3px solid var(--mango); outline-offset: 3px; }
+.porta__barra { display: flex; gap: 6px; padding: 2px 6px 12px; }
+.porta__barra i { width: 9px; height: 9px; border-radius: 50%; background: var(--crema); }
+.porta__barra i:first-child { background: var(--mango); }
+.porta__vista { aspect-ratio: 16 / 10; border-radius: 16px; overflow: hidden; background: var(--crema); display: grid; place-items: center; font: 600 14px/1.4 var(--sans); text-align: center; }
+.porta__vista img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.porta__pie { display: flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 12px; border-radius: 999px; background: var(--mango); font: 700 15px/1 var(--sans); }
 /* ───────── 5 · Contacto: pase de abordar sobre gingham ───────── */
-.contacto { margin-top: 56px; padding: 48px var(--gutter) 40px; background: url(img/gingham-mango.png) 0 0 / 460px auto repeat; border-radius: 32px 32px 0 0; }
-.pase { position: relative; background: var(--crema); border-radius: 24px; box-shadow: 0 22px 44px -20px rgba(122,35,66,.55); overflow: hidden; }
+.contacto { margin-top: 56px; padding: 48px var(--gutter) 40px; background: var(--blanco); border-radius: 32px 32px 0 0; }
+.pase { position: relative; background: var(--crema); border-radius: 24px; box-shadow: 0 22px 44px -20px rgba(150,40,80,.55); overflow: hidden; }
 .pase__arriba { padding: 22px 22px 20px; }
 .pase__head { display: flex; justify-content: space-between; align-items: center; }
 .pase__head b { font: 700 12px/1 var(--sans); letter-spacing: .16em; }
-.pase__titulo { margin: 18px 0 0; font: 700 26px/1.15 var(--sans); letter-spacing: -.015em; }
-.pase__titulo .ser { color: var(--fucsia); font-size: 1.12em; }
+.pase__titulo { color: var(--rosa); text-shadow: var(--sombra-letra); margin: 18px 0 0; font: 700 26px/1.15 var(--sans); letter-spacing: -.015em; }
+.pase__titulo .ser { font-size: 1.05em; }
 .pase__ruta { display: flex; align-items: center; justify-content: space-between; margin: 20px 0 6px; }
 .pase__ruta strong { display: block; font: 700 30px/1 var(--sans); letter-spacing: .02em; }
-.pase__ruta small { display: block; font: 300 12px/1.3 var(--sans); margin-top: 4px; }
+.pase__ruta small { display: block; font: 400 12px/1.3 var(--sans); margin-top: 4px; }
 .pase__ruta .der { text-align: right; }
 .pase__avion { flex: 1; display: flex; align-items: center; gap: 6px; padding: 0 10px; }
-.pase__avion::before, .pase__avion::after { content: ""; flex: 1; border-top: 2px dashed var(--petalo); }
+.pase__avion::before, .pase__avion::after { content: ""; flex: 1; border-top: 2px dashed var(--rosa); }
 .pase__avion img { width: 30px; }
 .pase__datos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; }
-.pase__datos div { font: 300 11px/1.3 var(--sans); }
+.pase__datos div { font: 400 11px/1.3 var(--sans); }
 .pase__datos b { display: block; font: 600 14px/1.25 var(--sans); margin-top: 2px; }
-.pase__corte { position: relative; height: 0; border-top: 2px dashed var(--petalo); margin: 0 18px; }
+.pase__corte { position: relative; height: 0; border-top: 2px dashed var(--rosa); margin: 0 18px; }
 .pase__abajo { padding: 20px 22px 22px; display: grid; gap: 10px; }
 .pase__dos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.mail-copiar { display: flex; flex-direction: column; align-items: center; gap: 4px; background: none; border: 0; padding: 8px 0 0; font: 400 13px/1.3 var(--sans); color: var(--berry); cursor: pointer; }
-.mail-copiar small { font: 300 12px/1 var(--sans); }
-.mail-copiar u { font-weight: 600; text-decoration-color: var(--petalo); text-decoration-thickness: 2px; text-underline-offset: 3px; }
-.codigo { height: 38px; margin-top: 8px; border-radius: 4px; background: repeating-linear-gradient(90deg, var(--berry) 0 2px, transparent 2px 4px, var(--berry) 4px 7px, transparent 7px 9px, var(--berry) 9px 10px, transparent 10px 14px); opacity: .85; }
+.mail-copiar { display: flex; flex-direction: column; align-items: center; gap: 4px; background: none; border: 0; padding: 8px 0 0; font: 400 13px/1.3 var(--sans); color: var(--texto); cursor: pointer; }
+.mail-copiar small { font: 400 12px/1 var(--sans); }
+.mail-copiar u { font-weight: 600; text-decoration-color: var(--rosa); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.codigo { height: 38px; margin-top: 8px; border-radius: 4px; background: repeating-linear-gradient(90deg, var(--texto) 0 2px, transparent 2px 4px, var(--texto) 4px 7px, transparent 7px 9px, var(--texto) 9px 10px, transparent 10px 14px); opacity: .85; }
 .pase__cursor { position: absolute; right: 18px; top: 66px; width: 46px; }
 
-.pie { text-align: center; padding: 26px var(--gutter) calc(30px + env(safe-area-inset-bottom)); font: 400 12px/1.5 var(--sans); background: url(img/gingham-mango.png) 0 0 / 460px auto repeat; }
+.pie { text-align: center; padding: 26px var(--gutter) calc(30px + env(safe-area-inset-bottom)); font: 400 12px/1.5 var(--sans); background: var(--blanco); }
 .pie__tarjeta { display: inline-flex; align-items: center; gap: 10px; background: var(--crema); border-radius: 999px; padding: 8px 16px 8px 10px; }
 .pie img { width: 22px; }
 
-.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translate(-50%, 200%); opacity: 0; background: var(--berry); color: var(--crema); font: 600 14px/1 var(--sans); padding: 14px 20px; border-radius: 999px; z-index: 60; transition: transform .35s cubic-bezier(.2,.8,.2,1), opacity .2s; }
+.toast { box-shadow: var(--sombra-objeto); position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translate(-50%, 200%); opacity: 0; background: var(--mango); color: var(--texto); font: 600 14px/1 var(--sans); padding: 14px 20px; border-radius: 999px; z-index: 60; transition: transform .35s cubic-bezier(.2,.8,.2,1), opacity .2s; }
 .toast.on { transform: translate(-50%, 0); opacity: 1; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -211,7 +197,7 @@ img { display: block; max-width: 100%; }
 
   <!-- 1 · PORTADA -->
   <header class="hero">
-    <div class="hero__top"><span>Giuliana Raggio</span><img src="img/flor-crema.png" alt=""></div>
+    <div class="hero__top"><span>Giuliana Raggio</span><img src="img/nuevos/flor-rosa.png" alt=""></div>
     <h1 class="hero__titulo">¡Hola! Soy <span class="ser">Giuli</span></h1>
     <p class="hero__bajada">Hago contenido sobre mis hobbies: deporte, viajes, libros y pelis.</p>
     <nav class="hero__redes" aria-label="Redes">
@@ -233,7 +219,7 @@ img { display: block; max-width: 100%; }
     <div class="tablero reveal" id="tablero">
       <div class="tablero__head">
         <div class="tablero__head-izq">
-          <img src="img/avion-berry-mango.svg" alt="">
+          <img src="img/nuevos/avion-crema.png" alt="">
           <div><div class="tablero__nombre">SALIDAS</div><div class="tablero__sub">Vuelos de Giuli</div></div>
         </div>
         <div class="reloj" id="reloj">--:--</div>
@@ -274,20 +260,17 @@ img { display: block; max-width: 100%; }
     </a>
   </section>
 
-  <!-- 5 · ÚLTIMAS LECTURAS (se actualiza solo desde Goodreads) -->
-  <section class="sec">
+  <!-- 5 · PORTFOLIO INTERACTIVO (aparece solo cuando GIULI.portfolio tiene link) -->
+  <section class="sec" id="sec-portfolio" hidden>
     <div class="sec__head reveal">
-      <h2 class="sec__titulo">Mis últimas <span class="ser">lecturas</span></h2>
-      <p class="sec__bajada">Los últimos libros que leí, con la fecha en que los terminé.</p>
+      <h2 class="sec__titulo">Mi portfolio <span class="ser">interactivo</span></h2>
+      <p class="sec__bajada">Entrá a ver mis trabajos.</p>
     </div>
-    <div class="reveal">
-      <div class="estante" id="estante"></div>
-      <div class="fichas" id="fichas"></div>
-    </div>
-    <div class="mas reveal">
-      <a class="btn btn--borde" id="btn-goodreads" target="_blank" rel="noopener">Ver todo lo que leí en Goodreads</a>
-    </div>
-    <div id="gr_custom_widget_giuli" hidden></div>
+    <a class="porta reveal" id="portfolio">
+      <div class="porta__barra" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="porta__vista" id="portfolio-vista">Acá va la vista previa</div>
+      <span class="porta__pie">Ver portfolio</span>
+    </a>
   </section>
 
   <!-- 5 · EN LOS MEDIOS -->
@@ -306,12 +289,12 @@ img { display: block; max-width: 100%; }
     </div>
     <div class="mas reveal">
       <a class="fila-link" id="btn-faustball2" target="_blank" rel="noopener">
-        <img src="img/pelota-berry-petalo.svg" alt="">
+        <img src="img/nuevos/pelota-rosa.png" alt="">
         <span>¿Qué es el faustball?<small>Reel de Instagram · te lo explico en un minuto</small></span>
         <em>→</em>
       </a>
       <a class="fila-link" id="btn-nota" target="_blank" rel="noopener">
-        <img src="img/pelota-berry-petalo.svg" alt="">
+        <img src="img/nuevos/pelota-rosa.png" alt="">
         <span>La nueva promesa del faustball argentino<small>Nota de prensa · Grafelberg Noticias</small></span>
         <em>→</em>
       </a>
@@ -326,7 +309,7 @@ img { display: block; max-width: 100%; }
         <h2 class="pase__titulo">¿Hacemos algo <span class="ser">juntos?</span></h2>
         <div class="pase__ruta">
           <div><strong>VOS</strong><small>Tu marca</small></div>
-          <div class="pase__avion"><img src="img/avion-fucsia-crema.svg" alt=""></div>
+          <div class="pase__avion"><img src="img/nuevos/avion-rosa.png" alt=""></div>
           <div class="der"><strong>GIULI</strong><small>Colaboración</small></div>
         </div>
         <div class="pase__datos">
@@ -337,7 +320,6 @@ img { display: block; max-width: 100%; }
       </div>
       <div class="pase__corte"></div>
       <div class="pase__abajo">
-        <a class="btn btn--berry" id="btn-form" target="_blank" rel="noopener">Quiero colaborar en tu contenido</a>
         <div class="pase__dos">
           <a class="btn btn--mango" id="btn-mail">Mail</a>
           <a class="btn btn--fucsia" id="btn-wa" target="_blank" rel="noopener">WhatsApp</a>
@@ -350,7 +332,7 @@ img { display: block; max-width: 100%; }
   </section>
 
   <footer class="pie">
-    <span class="pie__tarjeta"><img src="img/flor-fucsia.png" alt="">Giuliana Raggio · @giulianaraggio_</span>
+    <span class="pie__tarjeta"><img src="img/nuevos/flor-rosa.png" alt="">Giuliana Raggio · @giulianaraggio_</span>
   </footer>
 </div>
 
@@ -368,7 +350,6 @@ const GIULI = {
   linkedin:  "https://www.linkedin.com/in/giulianafrancescaraggio",
   whatsapp:  "https://wa.me/5493413827780",
   mail:      "giulianaraggio2002@gmail.com",
-  formulario:"https://forms.gle/vAcbSMhfJRiMEeeA9",
   nota:      "https://grafelbergnoticias.blogspot.com/2018/10/giuliana-raggio-la-nueva-promesa-del.html",
 
   // Notas en la tele: id del video de YouTube (lo que va después de youtu.be/).
@@ -378,6 +359,9 @@ const GIULI = {
     { etiqueta: "Comidas, raíces y faustball", id: "kgYXSgyD6t0" },
   ],
 
+  // Tu portfolio: el link a la web y la imagen de vista previa (guardala en img/).
+  portfolio: { link: "", img: "" },
+
   // El reel que explica tu deporte (botón de la portada).
   faustball: "https://www.instagram.com/giulianaraggio_/reel/DbojV6whSSN/",
 
@@ -385,17 +369,6 @@ const GIULI = {
   // (behold.so → conectás tu Instagram → New feed → JSON → copiás el link "https://feeds.behold.so/...").
   // Con el link puesto, la landing muestra siempre tus 3 posteos más nuevos.
   instagramFeed: "",
-
-  // Goodreads: lecturas más nuevas primero, con la fecha en que las terminé.
-  // AUTOMÁTICO: cuando marcás un libro como leído en Goodreads, aparece solo primero con "Recién terminado"
-  // (puede tardar hasta una hora). Si querés que muestre el mes, agregalo ARRIBA de esta lista con su fecha.
-  goodreadsId: "148367690",
-  goodreads: "https://www.goodreads.com/review/list/148367690-giuliana-raggio?shelf=read&sort=date_read&order=d",
-  libros: [
-    { titulo: "El recluso", autor: "Freida McFadden", fecha: "Octubre 2026", tapa: "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1737198987l/220151905._SY475_.jpg", link: "https://www.goodreads.com/book/show/220151905-el-recluso" },
-    { titulo: "Los peligros de fumar en la cama", autor: "Mariana Enriquez", fecha: "Agosto 2026", tapa: "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1322502801l/13121960._SY475_.jpg", link: "https://www.goodreads.com/book/show/13121960-los-peligros-de-fumar-en-la-cama" },
-    { titulo: "Terapia", autor: "Sebastian Fitzek", fecha: "Junio 2026", tapa: "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1745796978l/17193428._SY475_.jpg", link: "https://www.goodreads.com/book/show/17193428-terapia" },
-  ],
 
   // Por si el feed de Instagram no está conectado o falla: se muestran los 3 primeros de esta lista.
   // Pegá el link de cada post en "link" (en Instagram: ··· → Copiar enlace) y la portada en img/.
@@ -429,7 +402,7 @@ const abrir = (el, url, nuevaPestana = true) => { el.href = url; if (nuevaPestan
 abrir($("#r-ig"), GIULI.instagram); abrir($("#r-yt"), GIULI.youtube);
 abrir($("#r-in"), GIULI.linkedin);  abrir($("#r-wa"), GIULI.whatsapp);
 abrir($("#btn-canal"), GIULI.youtube); abrir($("#btn-ig"), GIULI.instagram);
-abrir($("#btn-form"), GIULI.formulario); abrir($("#btn-wa"), GIULI.whatsapp);
+abrir($("#btn-wa"), GIULI.whatsapp);
 abrir($("#btn-nota"), GIULI.nota); abrir($("#btn-mail"), "mailto:" + GIULI.mail, false);
 $("#mail-txt").textContent = GIULI.mail;
 
@@ -511,7 +484,8 @@ reloj(); setInterval(reloj, 15000);
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 abrir($("#btn-faustball2"), GIULI.faustball);
-abrir($("#btn-goodreads"), GIULI.goodreads);
+if (GIULI.portfolio.link) { abrir($("#portfolio"), GIULI.portfolio.link); $("#sec-portfolio").hidden = false; }
+if (GIULI.portfolio.img) $("#portfolio-vista").innerHTML = `<img src="${esc(GIULI.portfolio.img)}" alt="Vista previa de mi portfolio">`;
 
 // Instagram: los 3 posteos más nuevos (del feed de Behold) o, si no hay feed, los 3 primeros de la lista
 const carril = $("#carril"), puntos = $("#puntos");
@@ -546,45 +520,6 @@ async function cargarInstagram() {
   } catch (e) { /* queda la lista de respaldo */ }
 }
 
-// Lecturas: los 3 más nuevos. Primero la lista con fechas; después se suman solos los libros que marcaste
-// como leídos en Goodreads después de esa lista (el widget oficial no trae la fecha, así que salen como
-// "Recién terminado"). Para saber cuáles son nuevos se usa el número de reseña de Goodreads, que crece con el tiempo.
-function pintarLibros(libros) {
-  $("#estante").innerHTML = libros.map((l) => `<a class="libro" href="${esc(l.link || GIULI.goodreads)}" target="_blank" rel="noopener" aria-label="${esc(l.titulo)}, de ${esc(l.autor)}"><div class="libro__tapa"><img src="${esc(l.tapa)}" alt="" loading="lazy"></div></a>`).join("");
-  $("#fichas").innerHTML = libros.map((l) => `<div class="ficha"><b>${esc(l.titulo)}</b><small>${esc(l.autor)}</small><span class="fecha">${esc(l.fecha)}</span></div>`).join("");
-}
-const normal = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s*\(.*$/, "").trim();
-function cargarLibros() {
-  pintarLibros(GIULI.libros.slice(0, 3));
-  const cont = document.getElementById("gr_custom_widget_giuli");
-  if (!cont || !GIULI.goodreadsId) return;
-  const s = document.createElement("script");
-  const hora = Math.floor(Date.now() / 36e5); // no guarda una versión vieja por más de una hora
-  s.src = `https://www.goodreads.com/review/custom_widget/${GIULI.goodreadsId}.read?cover_position=left&cover_size=medium&num_books=20&order=d&shelf=read&show_author=1&show_cover=1&show_rating=0&show_review=0&show_tags=0&show_title=1&sort=date_read&widget_id=giuli&v=${hora}`;
-  s.async = true;
-  s.onload = () => {
-    const delWidget = [...cont.querySelectorAll(".gr_custom_each_container_giuli")].map((el) => {
-      const img = el.querySelector(".gr_custom_book_container_giuli img");
-      const a = el.querySelector(".gr_custom_title_giuli a");
-      const id = Number(((a?.href || "").match(/review\/show\/(\d+)/) || [])[1] || 0);
-      return {
-        titulo: (img?.alt || a?.textContent || "").trim(),
-        autor: (el.querySelector(".gr_custom_author_giuli a")?.textContent || "").trim(),
-        tapa: (img?.src || "").replace(/\._S[XY]\d+_\./, "._SY475_."),
-        link: a?.href, id,
-      };
-    }).filter((l) => l.titulo && l.tapa && l.id);
-    // El más nuevo de la lista con fechas marca el corte: lo que se agregó después en Goodreads es nuevo.
-    const conocidos = new Set(GIULI.libros.map((l) => normal(l.titulo)));
-    const ids = delWidget.filter((l) => conocidos.has(normal(l.titulo))).map((l) => l.id);
-    if (!ids.length) return; // no se pudo comparar: queda la lista con fechas
-    const corte = Math.max(...ids);
-    const nuevos = delWidget.filter((l) => l.id > corte && !conocidos.has(normal(l.titulo)))
-      .sort((a, b) => b.id - a.id).map((l) => ({ ...l, fecha: "Recién terminado" }));
-    if (nuevos.length) pintarLibros([...nuevos, ...GIULI.libros].slice(0, 3));
-  };
-  document.body.appendChild(s);
-}
 const marcarPunto = () => {
   const posts = [...carril.children];
   const centro = carril.scrollLeft + carril.clientWidth / 2;
@@ -594,7 +529,6 @@ const marcarPunto = () => {
 };
 carril.addEventListener("scroll", marcarPunto, { passive: true });
 cargarInstagram();
-cargarLibros();
 
 // Copiar mail
 $("#copiar").addEventListener("click", async () => {
