@@ -116,7 +116,7 @@ img { display: block; max-width: 100%; }
 .pantalla__marco { position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: var(--crema); }
 .previa { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; cursor: pointer; background: var(--crema); }
 .previa img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.previa__play { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: var(--crema); display: grid; place-items: center; box-shadow: 0 8px 20px rgba(0,0,0,.35); }
+.previa__play { position: absolute; left: 14px; bottom: 14px; /* a un costado: no tapa la cara */ width: 60px; height: 60px; border-radius: 50%; background: var(--crema); display: grid; place-items: center; box-shadow: 0 8px 20px rgba(0,0,0,.35); }
 .previa__play svg { width: 30px; height: 30px; fill: var(--rosa-fuerte); margin-left: 3px; }
 .pantalla__marco iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .tramos { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 2px 2px; }
@@ -347,9 +347,10 @@ const GIULI = {
 
   // Notas en la tele: id del video de YouTube (lo que va después de youtu.be/).
   // Si querés mostrar solo un tramo, sumá desde/hasta en segundos (h×3600 + min×60 + seg).
+  // En img va la foto de portada; sin img se usa la miniatura de YouTube.
   // Con más de una nota aparecen botones para elegir; con una sola, no.
   notasTv: [
-    { etiqueta: "Comidas, raíces y faustball", id: "kgYXSgyD6t0" },
+    { etiqueta: "Comidas, raíces y faustball", id: "kgYXSgyD6t0", img: "img/nota-colectividades.webp" },
   ],
 
   // Tu portfolio: el link a la web y la imagen de vista previa (guardala en img/).
@@ -406,7 +407,7 @@ function verNota(i, reproducir) {
   const src = `https://www.youtube-nocookie.com/embed/${t.id}?${tramo}rel=0&modestbranding=1&autoplay=1`;
   const titulo = `Nota a Giuli por la colectividad alemana: ${t.etiqueta}`;
   if (reproducir) { $("#nota-video").innerHTML = `<iframe title="${esc(titulo)}" src="${src}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`; }
-  else conPrevia($("#nota-video"), t.id, titulo, src);
+  else conPrevia($("#nota-video"), t.id, titulo, src, t.img);
   [...$("#tramos").children].forEach((b, j) => b.setAttribute("aria-selected", j === i));
 }
 if (GIULI.notasTv.length > 1) {
@@ -423,9 +424,9 @@ if (GIULI.notasTv.length > 1) {
 verNota(0, false);
 
 // Vista previa con la miniatura de YouTube (siempre se ve); el video carga al tocar play.
-function conPrevia(caja, idMiniatura, titulo, srcVideo) {
+function conPrevia(caja, idMiniatura, titulo, srcVideo, foto) {
   const e = (x) => String(x).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  caja.innerHTML = `<button class="previa" type="button" aria-label="Reproducir: ${e(titulo)}"><img src="https://i.ytimg.com/vi/${idMiniatura}/hqdefault.jpg" alt="" loading="lazy"><span class="previa__play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>`;
+  caja.innerHTML = `<button class="previa" type="button" aria-label="Reproducir: ${e(titulo)}"><img src="${e(foto || `https://i.ytimg.com/vi/${idMiniatura}/hqdefault.jpg`)}" alt="" loading="lazy"><span class="previa__play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>`;
   caja.querySelector(".previa").addEventListener("click", () => {
     // Abierta como archivo local (file://), YouTube bloquea el reproductor (error 153): se abre en YouTube.
     if (location.protocol === "file:") { window.open(`https://www.youtube.com/watch?v=${idMiniatura}`, "_blank", "noopener"); return; }
