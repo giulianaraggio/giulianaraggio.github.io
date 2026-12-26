@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Giuliana Raggio</title>
 <meta name="description" content="Giuli: deporte, viajes, libros y pelis. Mis redes, mis últimos posteos y cómo trabajar juntos.">
-<meta name="theme-color" content="#f794b5">
+<meta name="theme-color" content="#ec4f82">
 <meta property="og:title" content="Giuliana Raggio">
 <meta property="og:description" content="Mis redes, mis últimos posteos y cómo trabajar juntos.">
 <meta property="og:image" content="img/foto-cafe.webp">
-<link rel="icon" href="img/nuevos/flor-rosa.png">
+<link rel="icon" href="img/nuevos/flor-rosa-fuerte.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
@@ -17,7 +17,7 @@
 /* ───────── Identidad Giuliana Raggio (tokens del sistema de diseño) ───────── */
 :root {
   color-scheme: light;
-  --crema: #fff1ea; --rosa: #f794b5; --rosa-fuerte: #ec4f82; /* títulos y detalles; nunca sobre mango, rosa ni fotos */ --mango: #ffc25e; --blanco: #fff;
+  --crema: #fff1ea; --rosa-fuerte: #ec4f82; /* solo o con mango; nunca sobre mango ni junto al rosa pastel */ --mango: #ffc25e; --blanco: #fff;
   --texto: #4a3b3d; /* solo para letra chica: el rosa no se lee en ese tamaño */
   --sombra-letra: 0 1px 2px rgba(150,40,80,.45), 0 3px 12px rgba(150,40,80,.3);
   --sombra-mango: 0 1px 2px rgba(130,60,20,.6), 0 3px 12px rgba(130,60,20,.35);
@@ -72,7 +72,7 @@ img { display: block; max-width: 100%; }
 .hero__foto img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 67%; }
 @keyframes titilar { 0%, 62% { opacity: 1; } 63%, 78% { opacity: 0; } 79% { opacity: 1; } }
 .hero__redes { position: relative; z-index: 4; display: flex; justify-content: center; gap: 10px; margin-top: 18px; }
-.hero__redes a { width: 46px; height: 46px; border-radius: 50%; background: var(--rosa); display: grid; place-items: center; box-shadow: 0 6px 18px rgba(150,40,80,.28); transition: transform .2s; }
+.hero__redes a { width: 46px; height: 46px; border-radius: 50%; background: var(--rosa-fuerte); display: grid; place-items: center; box-shadow: 0 6px 18px rgba(150,40,80,.28); transition: transform .2s; }
 .hero__redes a:active { transform: scale(.92); }
 .hero__redes svg { width: 22px; height: 22px; fill: var(--crema); }
 /* botón "¿Qué es el faustball?": sticker crema con la pelota */
@@ -84,13 +84,13 @@ img { display: block; max-width: 100%; }
 .faustball:focus-visible, .post:focus-visible { outline: 3px solid var(--mango); outline-offset: 3px; border-radius: 12px; }
 
 /* ───────── 2 · Tablero de salidas ───────── */
-.tablero { background: var(--rosa); color: var(--crema); border-radius: 26px; padding: 18px 14px 8px; box-shadow: 0 18px 40px -18px rgba(150,40,80,.6); }
+.tablero { background: var(--rosa-fuerte); color: var(--crema); border-radius: 26px; padding: 18px 14px 8px; box-shadow: 0 18px 40px -18px rgba(150,40,80,.6); }
 .tablero__head { display: flex; align-items: center; justify-content: space-between; padding: 0 4px 14px; border-bottom: 1.5px dashed rgba(255,241,234,.75); }
 .tablero__head-izq { display: flex; align-items: center; gap: 10px; }
 .tablero__head img { width: 34px; }
 .tablero__nombre { font: 700 18px/1 var(--sans); letter-spacing: .14em; }
-.tablero__sub { font: 600 12px/1 var(--sans); color: var(--texto); margin-top: 5px; letter-spacing: .02em; }
-.reloj { font: 600 15px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--texto); letter-spacing: .06em; }
+.tablero__sub { font: 600 13px/1 var(--sans); color: var(--crema); margin-top: 5px; letter-spacing: .02em; }
+.reloj { font: 600 15px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--crema); letter-spacing: .06em; }
 .vuelo { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px 10px; padding: 14px 4px; text-decoration: none; border-bottom: 1.5px dashed rgba(255,241,234,.55); -webkit-tap-highlight-color: transparent; border-radius: 12px; transition: background .2s; }
 .vuelo:last-child { border-bottom: 0; }
 .vuelo:active { background: rgba(255,241,234,.08); }
@@ -103,21 +103,21 @@ img { display: block; max-width: 100%; }
 .flap span::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(150,40,80,.18); }
 .flap span.flip { animation: flip .09s ease-in; }
 @keyframes flip { 0% { transform: scaleY(1); } 50% { transform: scaleY(.15); } 100% { transform: scaleY(1); } }
-.vuelo__info { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font: 400 13px/1.35 var(--sans); color: var(--texto); }
-.vuelo__info b { color: var(--texto); font-weight: 600; }
-.vuelo__flecha { font: 700 13px/1 var(--sans); color: var(--texto); white-space: nowrap; }
+.vuelo__info { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font: 600 14px/1.35 var(--sans); color: var(--crema); }
+.vuelo__info b { font-weight: 700; }
+.vuelo__flecha { font: 700 14px/1 var(--sans); color: var(--crema); white-space: nowrap; }
 .punto { width: 7px; height: 7px; border-radius: 50%; background: var(--texto); animation: titilar 1.2s steps(1) infinite; }
 
 /* ───────── 3 · Último video ───────── */
 .pantalla { background: var(--mango); border-radius: 26px; padding: 12px; box-shadow: 0 18px 40px -18px rgba(150,40,80,.6); }
 .pantalla__barra { display: flex; align-items: center; justify-content: space-between; padding: 2px 6px 12px; color: var(--texto); font: 600 12px/1 var(--sans); }
 .pantalla__luz { display: inline-flex; align-items: center; gap: 7px; }
-.pantalla__luz i { width: 8px; height: 8px; border-radius: 50%; background: var(--rosa); box-shadow: 0 0 0 3px rgba(255,241,234,.6); }
+.pantalla__luz i { width: 8px; height: 8px; border-radius: 50%; background: var(--crema); box-shadow: 0 0 0 3px rgba(255,241,234,.45); }
 .pantalla__marco { position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: var(--crema); }
 .previa { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; cursor: pointer; background: var(--crema); }
 .previa img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.previa__play { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: var(--rosa); display: grid; place-items: center; box-shadow: 0 8px 20px rgba(0,0,0,.35); }
-.previa__play svg { width: 30px; height: 30px; fill: var(--texto); margin-left: 3px; }
+.previa__play { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: var(--crema); display: grid; place-items: center; box-shadow: 0 8px 20px rgba(0,0,0,.35); }
+.previa__play svg { width: 30px; height: 30px; fill: var(--rosa-fuerte); margin-left: 3px; }
 .pantalla__marco iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .tramos { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 2px 2px; }
 .tramo { display: inline-flex; align-items: baseline; gap: 6px; min-height: 40px; padding: 10px 14px; border: 0; border-radius: 999px; background: rgba(255,241,234,.12); color: var(--crema); font: 600 13px/1 var(--sans); cursor: pointer; transition: background .2s; -webkit-tap-highlight-color: transparent; }
@@ -139,22 +139,22 @@ img { display: block; max-width: 100%; }
 .post__img .cap { position: absolute; left: 10px; bottom: 10px; }
 .post__txt { margin: 10px 4px 0; font: 600 14px/1.3 var(--sans); }
 .puntos { display: flex; justify-content: center; gap: 6px; margin-top: -4px; }
-.puntos i { width: 7px; height: 7px; border-radius: 99px; background: var(--rosa); transition: width .25s, background .25s; }
+.puntos i { width: 7px; height: 7px; border-radius: 99px; background: var(--mango); transition: width .25s, background .25s; }
 .puntos i.on { width: 22px; background: var(--rosa-fuerte); }
 .btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; border-radius: 999px; font: 700 15px/1 var(--sans); text-decoration: none; border: 0; cursor: pointer; width: 100%; transition: transform .15s; }
 .btn:active { transform: scale(.97); }
-.btn--fucsia { background: var(--rosa); color: var(--texto); }
+.btn--fucsia { background: var(--rosa-fuerte); color: var(--crema); font-size: 16px; }
 .btn--mango { background: var(--mango); color: var(--texto); }
-.btn--borde { background: transparent; color: var(--texto); background: var(--blanco); box-shadow: inset 0 0 0 2px var(--rosa); }
+.btn--borde { background: transparent; color: var(--texto); background: var(--blanco); box-shadow: inset 0 0 0 2px var(--rosa-fuerte); }
 .btn svg { width: 18px; height: 18px; fill: currentColor; }
 .ver-perfil { margin-top: 18px; }
 
 /* ───────── 5 · Portfolio: tarjeta con vista previa ───────── */
-.porta { display: block; text-decoration: none; background: var(--rosa); border-radius: 26px; padding: 12px; box-shadow: var(--sombra-objeto); transition: transform .2s; }
+.porta { display: block; text-decoration: none; background: var(--crema); border-radius: 26px; padding: 12px; box-shadow: var(--sombra-objeto); transition: transform .2s; }
 .porta:active { transform: scale(.98); }
 .porta:focus-visible { outline: 3px solid var(--mango); outline-offset: 3px; }
 .porta__barra { display: flex; gap: 6px; padding: 2px 6px 12px; }
-.porta__barra i { width: 9px; height: 9px; border-radius: 50%; background: var(--crema); }
+.porta__barra i { width: 9px; height: 9px; border-radius: 50%; background: var(--rosa-fuerte); }
 .porta__barra i:first-child { background: var(--mango); }
 .porta__vista { aspect-ratio: 16 / 10; border-radius: 16px; overflow: hidden; background: var(--crema); display: grid; place-items: center; font: 600 14px/1.4 var(--sans); text-align: center; }
 .porta__vista img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
@@ -175,12 +175,12 @@ img { display: block; max-width: 100%; }
 .pase__ruta small { display: block; font: 400 12px/1.3 var(--sans); margin-top: 4px; }
 .pase__ruta .der { text-align: right; }
 .pase__avion { flex: 1; display: flex; align-items: center; gap: 6px; padding: 0 10px; }
-.pase__avion::before, .pase__avion::after { content: ""; flex: 1; border-top: 2px dashed var(--rosa); }
+.pase__avion::before, .pase__avion::after { content: ""; flex: 1; border-top: 2px dashed var(--rosa-fuerte); }
 .pase__avion img { width: 30px; }
 .pase__datos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; }
 .pase__datos div { font: 400 11px/1.3 var(--sans); }
 .pase__datos b { display: block; font: 600 14px/1.25 var(--sans); margin-top: 2px; }
-.pase__corte { position: relative; height: 0; border-top: 2px dashed var(--rosa); margin: 0 18px; }
+.pase__corte { position: relative; height: 0; border-top: 2px dashed var(--rosa-fuerte); margin: 0 18px; }
 .pase__abajo { padding: 20px 22px 22px; display: grid; gap: 10px; }
 .pase__dos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .mail-copiar { display: flex; flex-direction: column; align-items: center; gap: 4px; background: none; border: 0; padding: 8px 0 0; font: 400 13px/1.3 var(--sans); color: var(--texto); cursor: pointer; }
@@ -207,7 +207,7 @@ img { display: block; max-width: 100%; }
 
   <!-- 1 · PORTADA -->
   <header class="hero">
-    <div class="hero__top"><span>Giuliana Raggio</span><img src="img/nuevos/flor-rosa.png" alt=""></div>
+    <div class="hero__top"><span>Giuliana Raggio</span><img src="img/nuevos/flor-rosa-fuerte.png" alt=""></div>
     <h1 class="hero__titulo">¡Hola! Soy <span class="ser">Giuli</span></h1>
     <p class="hero__bajada">Hago contenido sobre mis hobbies: deporte, viajes, libros y pelis.</p>
     <nav class="hero__redes" aria-label="Redes">
@@ -223,13 +223,13 @@ img { display: block; max-width: 100%; }
   <!-- 2 · PORTFOLIO INTERACTIVO (dice «Muy pronto» hasta que GIULI.portfolio tenga link) -->
   <section class="sec sec--mango" id="sec-portfolio">
     <div class="sec__head reveal">
-      <img class="sec__icono" src="img/nuevos/claqueta-crema.png" alt="">
+      <img class="sec__icono" src="img/nuevos/claqueta-crema-fuerte.png" alt="">
       <h2 class="sec__titulo">Mi portfolio <span class="ser">interactivo</span></h2>
       <p class="sec__bajada" id="portfolio-bajada">Mis proyectos y el contenido que hago. Lo estoy armando.</p>
     </div>
     <a class="porta reveal" id="portfolio">
       <div class="porta__barra" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="porta__vista" id="portfolio-vista"><span class="porta__pronto"><img src="img/nuevos/flor-rosa.png" alt="">Muy <span class="ser">pronto</span></span></div>
+      <div class="porta__vista" id="portfolio-vista"><span class="porta__pronto"><img src="img/nuevos/flor-rosa-fuerte.png" alt="">Muy <span class="ser">pronto</span></span></div>
       <span class="porta__pie" id="portfolio-pie" hidden>Ver portfolio</span>
     </a>
   </section>
@@ -244,7 +244,7 @@ img { display: block; max-width: 100%; }
     <div class="tablero reveal" id="tablero">
       <div class="tablero__head">
         <div class="tablero__head-izq">
-          <img src="img/nuevos/avion-crema.png" alt="">
+          <img src="img/nuevos/avion-crema-fuerte.png" alt="">
           <div><div class="tablero__nombre">SALIDAS</div><div class="tablero__sub">Vuelos de Giuli</div></div>
         </div>
         <div class="reloj" id="reloj">--:--</div>
@@ -299,14 +299,14 @@ img { display: block; max-width: 100%; }
 
   <!-- 6 · CONTACTO: pase de abordar -->
   <section class="contacto" id="contacto">
-    <img class="sec__icono reveal" src="img/nuevos/chat-crema.png" alt="">
+    <img class="sec__icono reveal" src="img/nuevos/chat-crema-fuerte.png" alt="">
     <div class="pase reveal">
       <div class="pase__arriba">
         <div class="pase__head"><b>PASE DE ABORDAR</b><span class="cap cap--mango">Marcas</span></div>
         <h2 class="pase__titulo">¿Hacemos algo <span class="ser">juntos?</span></h2>
         <div class="pase__ruta">
           <div><strong>VOS</strong><small>Tu marca</small></div>
-          <div class="pase__avion"><img src="img/nuevos/avion-rosa.png" alt=""></div>
+          <div class="pase__avion"><img src="img/nuevos/avion-rosa-fuerte.png" alt=""></div>
           <div class="der"><strong>GIULI</strong><small>Colaboración</small></div>
         </div>
         <div class="pase__datos">
@@ -329,7 +329,7 @@ img { display: block; max-width: 100%; }
   </section>
 
   <footer class="pie">
-    <span class="pie__tarjeta"><img src="img/nuevos/flor-rosa.png" alt="">Giuliana Raggio · @giulianaraggio_</span>
+    <span class="pie__tarjeta"><img src="img/nuevos/flor-rosa-fuerte.png" alt="">Giuliana Raggio · @giulianaraggio_</span>
   </footer>
 </div>
 
