@@ -17,7 +17,7 @@
 /* ───────── Identidad Giuliana Raggio (tokens del sistema de diseño) ───────── */
 :root {
   color-scheme: light;
-  --crema: #fff1ea; --rosa: #f794b5; --mango: #ffc25e; --blanco: #fff;
+  --crema: #fff1ea; --rosa: #f794b5; --rosa-fuerte: #ec4f82; /* solo detalles */ --mango: #ffc25e; --blanco: #fff;
   --texto: #4a3b3d; /* solo para letra chica: el rosa no se lee en ese tamaño */
   --sombra-letra: 0 1px 2px rgba(150,40,80,.45), 0 3px 12px rgba(150,40,80,.3);
   --sombra-mango: 0 1px 2px rgba(130,60,20,.6), 0 3px 12px rgba(130,60,20,.35);
@@ -127,7 +127,7 @@ img { display: block; max-width: 100%; }
 .fila-link img { width: 46px; flex: none; }
 .fila-link span { flex: 1; font: 600 14px/1.3 var(--sans); }
 .fila-link small { display: block; font: 400 12px/1.3 var(--sans); }
-.fila-link em { font-style: normal; font-size: 18px; }
+.fila-link em { font-style: normal; font-size: 18px; color: var(--rosa-fuerte); }
 
 /* ───────── 4 · Destacados de Instagram ───────── */
 .carril { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px var(--gutter) 18px; margin: 0 calc(var(--gutter) * -1); scrollbar-width: none; }
@@ -139,7 +139,7 @@ img { display: block; max-width: 100%; }
 .post__txt { margin: 10px 4px 0; font: 600 14px/1.3 var(--sans); }
 .puntos { display: flex; justify-content: center; gap: 6px; margin-top: -4px; }
 .puntos i { width: 7px; height: 7px; border-radius: 99px; background: var(--rosa); transition: width .25s, background .25s; }
-.puntos i.on { width: 22px; background: var(--mango); }
+.puntos i.on { width: 22px; background: var(--rosa-fuerte); }
 .btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; border-radius: 999px; font: 700 15px/1 var(--sans); text-decoration: none; border: 0; cursor: pointer; width: 100%; transition: transform .15s; }
 .btn:active { transform: scale(.97); }
 .btn--fucsia { background: var(--rosa); color: var(--texto); }
@@ -168,7 +168,7 @@ img { display: block; max-width: 100%; }
 .pase__head { display: flex; justify-content: space-between; align-items: center; }
 .pase__head b { font: 700 12px/1 var(--sans); letter-spacing: .16em; }
 .pase__titulo { color: var(--rosa); text-shadow: var(--sombra-letra); margin: 18px 0 0; font: 700 26px/1.15 var(--sans); letter-spacing: -.015em; }
-.pase__titulo .ser { font-size: 1.05em; color: var(--mango); text-shadow: var(--sombra-mango); }
+.pase__titulo .ser { font-size: 1.05em; color: var(--rosa-fuerte); text-shadow: none; }
 .pase__ruta { display: flex; align-items: center; justify-content: space-between; margin: 20px 0 6px; }
 .pase__ruta strong { display: block; font: 700 30px/1 var(--sans); letter-spacing: .02em; }
 .pase__ruta small { display: block; font: 400 12px/1.3 var(--sans); margin-top: 4px; }
@@ -184,7 +184,7 @@ img { display: block; max-width: 100%; }
 .pase__dos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .mail-copiar { display: flex; flex-direction: column; align-items: center; gap: 4px; background: none; border: 0; padding: 8px 0 0; font: 400 13px/1.3 var(--sans); color: var(--texto); cursor: pointer; }
 .mail-copiar small { font: 400 12px/1 var(--sans); }
-.mail-copiar u { font-weight: 600; text-decoration-color: var(--rosa); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.mail-copiar u { font-weight: 600; text-decoration-color: var(--rosa-fuerte); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .codigo { height: 38px; margin-top: 8px; border-radius: 4px; background: repeating-linear-gradient(90deg, var(--texto) 0 2px, transparent 2px 4px, var(--texto) 4px 7px, transparent 7px 9px, var(--texto) 9px 10px, transparent 10px 14px); opacity: .85; }
 .pase__cursor { position: absolute; right: 18px; top: 66px; width: 46px; }
 
