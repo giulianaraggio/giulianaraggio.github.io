@@ -30,11 +30,11 @@
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 body {
   margin: 0; font-family: var(--sans); color: var(--texto);
-  background: var(--crema);
+  background: var(--blanco); /* lo que queda alrededor de la landing en la compu */
 }
 a { color: inherit; }
 img { display: block; max-width: 100%; }
-.app { max-width: 460px; margin: 0 auto; overflow-x: clip; position: relative; z-index: 1; }
+.app { max-width: 460px; margin: 0 auto; background: var(--crema); overflow-x: clip; position: relative; z-index: 1; }
 .ser { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: 0; }
 .cap { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; font: 700 12px/1 var(--sans); padding: 7px 12px 6px; white-space: nowrap; }
 .cap--mango { background: var(--mango); color: var(--texto); }
@@ -190,6 +190,66 @@ img { display: block; max-width: 100%; }
 .toast { box-shadow: var(--sombra-objeto); position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translate(-50%, 200%); opacity: 0; background: var(--mango); color: var(--texto); font: 600 14px/1 var(--sans); padding: 14px 20px; border-radius: 999px; z-index: 60; transition: transform .35s cubic-bezier(.2,.8,.2,1), opacity .2s; }
 .toast.on { transform: translate(-50%, 0); opacity: 1; }
 
+/* ───────── Compu: landing en horizontal, crema sobre fondo blanco ───────── */
+@media (min-width: 900px) {
+  .app { max-width: min(1240px, 100% - 96px); margin: 40px auto; overflow: clip; border-radius: 48px; box-shadow: var(--sombra-objeto); --lado: max(48px, calc((100% - 1120px) / 2)); }
+  .sec { padding: 96px var(--lado) 0; }
+  .sec__head { margin-bottom: 36px; }
+  .sec__titulo { font-size: 44px; }
+  .sec__bajada { font-size: 18px; }
+  .sec__icono { width: 96px; height: 96px; }
+
+  .hero { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr auto auto 1fr; column-gap: 64px; padding: 40px var(--lado) 0; border-radius: 0; }
+  .hero__top, .hero__titulo, .hero__bajada, .hero__redes { grid-column: 1; }
+  .hero__top { font-size: 16px; }
+  .hero__top img { width: 44px; }
+  .hero__titulo { align-self: end; margin: 0; font-size: 64px; }
+  .hero__bajada { margin-top: 18px; font-size: 20px; }
+  .hero__redes { align-self: start; gap: 14px; margin-top: 28px; }
+  .hero__redes a { width: 56px; height: 56px; }
+  .hero__redes svg { width: 26px; height: 26px; }
+  .hero__foto { grid-column: 2; grid-row: 1 / -1; margin: 0; }
+  .hero__foto img { height: min(600px, 76vh); min-height: 460px; aspect-ratio: auto; object-position: 50% 45%; border-radius: 32px; }
+
+  .sec--mango { display: grid; grid-template-columns: 5fr 7fr; align-items: center; gap: 64px; margin-top: 64px; padding-top: 72px; padding-bottom: 72px; border-radius: 48px; }
+  .sec--mango .sec__head { margin: 0; }
+
+  .tablero { max-width: 960px; margin: 0 auto; padding: 26px 32px 14px; }
+  #vuelos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
+  .vuelo { padding: 20px 4px; }
+  .vuelo:nth-last-child(2) { border-bottom: 0; }
+  .vuelo:hover { background: rgba(255,241,234,.22); }
+
+  .desliza, .puntos { display: none; }
+  .carril { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; overflow: visible; margin: 0; padding: 0; }
+  .ver-perfil { max-width: 360px; margin: 36px auto 0; }
+
+  .medios { display: grid; grid-template-columns: 7fr 5fr; gap: 0 48px; align-items: center; }
+  .medios .sec__head { grid-column: 1 / -1; }
+  .pantalla { padding: 16px; }
+  .pantalla__barra { font-size: 14px; }
+  .mas { margin: 0; gap: 16px; }
+  .mas__titulo { margin: 0; font-size: 24px; }
+  .fila-link { padding: 20px; }
+  .fila-link span { font-size: 17px; }
+  .fila-link small { margin-top: 4px; font-size: 14px; }
+
+  .contacto { margin-top: 96px; padding: 64px var(--lado) 56px; border-radius: 48px 48px 0 0; }
+  .pase { display: grid; grid-template-columns: 1fr 0 340px; max-width: 960px; margin: 0 auto; }
+  .pase__arriba { padding: 36px 40px; }
+  .pase__titulo { font-size: 36px; }
+  .pase__ruta { margin-top: 28px; }
+  .pase__ruta strong { font-size: 40px; }
+  .pase__corte { height: auto; margin: 24px 0; border-top: 0; border-left: 2px dashed var(--rosa-fuerte); }
+  .pase__abajo { align-content: center; padding: 36px 32px; }
+  .btn, .porta { transition: transform .2s, filter .2s; }
+  .btn:hover, .porta:hover, .post:hover, .fila-link:hover, .hero__redes a:hover { transform: translateY(-3px); }
+  .post, .fila-link { transition: transform .2s; }
+}
+@media (min-width: 1140px) {
+  .flap span { width: 24px; height: 36px; font-size: 21px; line-height: 36px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; transform: none; }
@@ -263,7 +323,7 @@ img { display: block; max-width: 100%; }
   </section>
 
   <!-- 5 · EN LOS MEDIOS -->
-  <section class="sec">
+  <section class="sec medios">
     <div class="sec__head reveal">
       <img class="sec__icono" src="img/nuevos/estrella-mango.png" alt="">
       <h2 class="sec__titulo">Salí en los <span class="ser">medios</span></h2>
