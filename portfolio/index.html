@@ -13,7 +13,7 @@
 <style>
 :root{
   color-scheme:light;
-  --crema:#fff1ea; --rosa:#f794b5; --rosa-fuerte:#ec4f82; --mango:#ffc25e; --blanco:#fff; --texto:#4a3b3d;
+  --crema:#fff1ea; --rosa:#ec4f82; --mango:#ffc25e; --blanco:#fff; --texto:#4a3b3d;
   --sombra-letra:0 1px 2px rgba(150,40,80,.45),0 3px 12px rgba(150,40,80,.3);
   --sombra-objeto:0 4px 8px rgba(150,40,80,.14),0 14px 32px rgba(150,40,80,.2);
   --margen:max(20px,5vw);
@@ -31,9 +31,8 @@ em{font:italic 400 1em/1 "DM Serif Display",Georgia,serif}
 h1,h2{font-weight:600;letter-spacing:-.02em;line-height:1.06;text-wrap:balance}
 h1{font-size:clamp(44px,8vw,96px)}
 h2{font-size:clamp(34px,5vw,60px)}
-h1 em,h2 em{color:var(--rosa);text-shadow:var(--sombra-letra);letter-spacing:0}
-/* rosa fuerte: solo detalles muy puntuales, nunca botones, tarjetas ni fondos */
-h1 em,.marcas h2 em{color:var(--rosa-fuerte);text-shadow:none}
+/* rosa: el fuerte, solo o con mango. No mezclar con el pastel #f794b5 */
+h1 em,h2 em{color:var(--rosa);letter-spacing:0}
 section{padding:clamp(64px,9vw,120px) var(--margen)}
 .ancho{max-width:1200px;margin-inline:auto}
 .boton{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 28px;border-radius:99px;
@@ -127,6 +126,7 @@ dialog::backdrop{background:rgba(50,28,32,.6)}
 #lista-marcas{display:grid;gap:14px;margin-top:32px}
 #lista-marcas>li{display:grid;grid-template-columns:68px 1fr;column-gap:16px;align-items:center;border-radius:28px;padding:20px;background:var(--mango);color:#3b2c2e;box-shadow:var(--sombra-objeto);transition:transform .3s}
 #lista-marcas>li:nth-child(odd){background:var(--rosa)}
+#lista-marcas>li:nth-child(odd) h3{color:var(--crema)}
 #lista-marcas img{width:68px;height:68px;object-fit:contain;transition:transform .35s}
 #lista-marcas h3{font-size:22px;line-height:1.2;font-weight:600}
 #lista-marcas ul{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
