@@ -151,6 +151,9 @@ img { display: block; max-width: 100%; }
 .porta__barra i:first-child { background: var(--mango); }
 .porta__vista { aspect-ratio: 16 / 10; border-radius: 16px; overflow: hidden; background: var(--crema); display: grid; place-items: center; font: 600 14px/1.4 var(--sans); text-align: center; }
 .porta__vista img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.porta__pronto { font: 700 30px/1.1 var(--sans); }
+.porta__pronto img { width: 64px; height: 64px; object-fit: contain; margin: 0 auto 10px; }
+.porta__pie[hidden] { display: none; }
 .porta__pie { display: flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 12px; border-radius: 999px; background: var(--mango); font: 700 15px/1 var(--sans); }
 /* ───────── 5 · Contacto: pase de abordar sobre gingham ───────── */
 .contacto { margin-top: 56px; padding: 48px var(--gutter) 40px; background: var(--blanco); border-radius: 32px 32px 0 0; }
@@ -260,16 +263,16 @@ img { display: block; max-width: 100%; }
     </a>
   </section>
 
-  <!-- 5 · PORTFOLIO INTERACTIVO (aparece solo cuando GIULI.portfolio tiene link) -->
-  <section class="sec" id="sec-portfolio" hidden>
+  <!-- 5 · PORTFOLIO INTERACTIVO (dice «Muy pronto» hasta que GIULI.portfolio tenga link) -->
+  <section class="sec" id="sec-portfolio">
     <div class="sec__head reveal">
       <h2 class="sec__titulo">Mi portfolio <span class="ser">interactivo</span></h2>
-      <p class="sec__bajada">Entrá a ver mis trabajos.</p>
+      <p class="sec__bajada" id="portfolio-bajada">Mis proyectos y el contenido que hago. Lo estoy armando.</p>
     </div>
     <a class="porta reveal" id="portfolio">
       <div class="porta__barra" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="porta__vista" id="portfolio-vista">Acá va la vista previa</div>
-      <span class="porta__pie">Ver portfolio</span>
+      <div class="porta__vista" id="portfolio-vista"><span class="porta__pronto"><img src="img/nuevos/flor-rosa.png" alt="">Muy <span class="ser">pronto</span></span></div>
+      <span class="porta__pie" id="portfolio-pie" hidden>Ver portfolio</span>
     </a>
   </section>
 
@@ -483,7 +486,11 @@ reloj(); setInterval(reloj, 15000);
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 abrir($("#btn-faustball2"), GIULI.faustball);
-if (GIULI.portfolio.link) { abrir($("#portfolio"), GIULI.portfolio.link); $("#sec-portfolio").hidden = false; }
+if (GIULI.portfolio.link) { 
+  abrir($("#portfolio"), GIULI.portfolio.link);
+  $("#portfolio-bajada").textContent = "Entrá a ver mis trabajos.";
+  $("#portfolio-pie").hidden = false;
+}
 if (GIULI.portfolio.img) $("#portfolio-vista").innerHTML = `<img src="${esc(GIULI.portfolio.img)}" alt="Vista previa de mi portfolio">`;
 
 // Instagram: los 3 posteos más nuevos (de posteos.json) o, si falla, los 3 primeros de la lista
