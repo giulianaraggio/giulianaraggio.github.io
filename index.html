@@ -246,7 +246,7 @@ img { display: block; max-width: 100%; }
     </div>
   </section>
 
-  <!-- 4 · ÚLTIMOS 3 POSTEOS DE INSTAGRAM (se actualiza solo si está conectado el feed) -->
+  <!-- 4 · ÚLTIMOS 3 POSTEOS DE INSTAGRAM (salen de posteos.json) -->
   <section class="sec">
     <div class="sec__head reveal">
       <h2 class="sec__titulo">Lo último en <span class="ser">Instagram</span></h2>
@@ -365,12 +365,11 @@ const GIULI = {
   // El reel que explica tu deporte (botón de la portada).
   faustball: "https://www.instagram.com/giulianaraggio_/reel/DbojV6whSSN/",
 
-  // ÚLTIMOS POSTEOS DE INSTAGRAM, AUTOMÁTICOS: pegá acá el link del feed JSON de Behold
-  // (behold.so → conectás tu Instagram → New feed → JSON → copiás el link "https://feeds.behold.so/...").
-  // Con el link puesto, la landing muestra siempre tus 3 posteos más nuevos.
-  instagramFeed: "",
+  // ÚLTIMOS POSTEOS DE INSTAGRAM: salen de posteos.json, que se actualiza solo.
+  // No hace falta tocar nada acá.
+  instagramFeed: "posteos.json",
 
-  // Por si el feed de Instagram no está conectado o falla: se muestran los 3 primeros de esta lista.
+  // Por si posteos.json falla: se muestran los 3 primeros de esta lista.
   // Pegá el link de cada post en "link" (en Instagram: ··· → Copiar enlace) y la portada en img/.
   destacados: [
     { img: "img/p-amigas.webp", tipo: "Reel", titulo: "Tutorial para sobrevivir dos semanas con tus amigas", link: "https://www.instagram.com/giulianaraggio_/reel/Df-JvTXMpX7/" },
@@ -487,7 +486,7 @@ abrir($("#btn-faustball2"), GIULI.faustball);
 if (GIULI.portfolio.link) { abrir($("#portfolio"), GIULI.portfolio.link); $("#sec-portfolio").hidden = false; }
 if (GIULI.portfolio.img) $("#portfolio-vista").innerHTML = `<img src="${esc(GIULI.portfolio.img)}" alt="Vista previa de mi portfolio">`;
 
-// Instagram: los 3 posteos más nuevos (del feed de Behold) o, si no hay feed, los 3 primeros de la lista
+// Instagram: los 3 posteos más nuevos (de posteos.json) o, si falla, los 3 primeros de la lista
 const carril = $("#carril"), puntos = $("#puntos");
 function pintarPosteos(lista) {
   carril.innerHTML = ""; puntos.innerHTML = "";
@@ -501,23 +500,14 @@ function pintarPosteos(lista) {
   });
   marcarPunto();
 }
-const tituloDe = (caption) => {
-  const linea = String(caption || "").split("\n").map((l) => l.replace(/#\S+/g, "").trim()).find(Boolean) || "Ver en Instagram";
-  return linea.length > 70 ? linea.slice(0, 68).trimEnd() + "…" : linea;
-};
-const tipoDe = (p) => p.isReel || p.mediaType === "VIDEO" ? "Reel" : p.mediaType === "CAROUSEL_ALBUM" ? "Carrusel" : "Foto";
 async function cargarInstagram() {
-  pintarPosteos(GIULI.destacados);
-  if (!GIULI.instagramFeed) return;
   try {
-    const r = await fetch(GIULI.instagramFeed, { cache: "no-store" });
-    const d = await r.json();
-    const posts = (Array.isArray(d) ? d : d.posts || []).slice(0, 3).map((p) => ({
-      img: p.sizes?.medium?.mediaUrl || p.sizes?.large?.mediaUrl || p.thumbnailUrl || p.mediaUrl,
-      tipo: tipoDe(p), titulo: tituloDe(p.prunedCaption || p.caption), link: p.permalink,
-    })).filter((p) => p.img);
-    if (posts.length) pintarPosteos(posts);
-  } catch (e) { /* queda la lista de respaldo */ }
+    const r = await fetch(GIULI.instagramFeed, { cache: "no-cache" });
+    if (!r.ok) throw new Error(r.status);
+    const { posts } = await r.json();
+    if (!posts.length) throw new Error("sin posteos");
+    pintarPosteos(posts);
+  } catch (e) { pintarPosteos(GIULI.destacados); }
 }
 
 const marcarPunto = () => {

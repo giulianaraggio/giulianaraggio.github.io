@@ -1,0 +1,22 @@
+{
+  "posts": [
+    {
+      "img": "img/ig/DhJTiELRHRO.webp",
+      "tipo": "Reel",
+      "titulo": "¿Quién está decidiendo por vos? 🏜️",
+      "link": "https://www.instagram.com/reel/DhJTiELRHRO/"
+    },
+    {
+      "img": "img/ig/Dg6AGd0xqTq.webp",
+      "tipo": "Reel",
+      "titulo": "A que no sabías esto del Calendario de Adviento 💅🏻",
+      "link": "https://www.instagram.com/reel/Dg6AGd0xqTq/"
+    },
+    {
+      "img": "img/ig/Dg2eXyQgvCO.webp",
+      "tipo": "Carrusel",
+      "titulo": "Un poco de lo que fue este año ❤️‍🩹",
+      "link": "https://www.instagram.com/p/Dg2eXyQgvCO/"
+    }
+  ]
+}
