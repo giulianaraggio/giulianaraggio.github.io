@@ -106,7 +106,20 @@ dialog::backdrop{background:rgba(50,28,32,.6)}
   .cerrar{position:absolute;top:28px;right:28px}
 }
 
+/* Proyectos paralelos: cada tarjeta abre su propia página */
+#lista-paralelos{display:grid;gap:22px;margin-top:36px}
+.paralelo{display:flex;flex-direction:column;height:100%;border-radius:28px;overflow:hidden;text-decoration:none;color:#3b2c2e;background:var(--pastel);box-shadow:var(--sombra-objeto);transition:transform .3s}
+#lista-paralelos li:nth-child(even) .paralelo{background:var(--mango)}
+.paralelo img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% var(--foco,50%)}
+.paralelo div{flex:1;display:flex;flex-direction:column;align-items:center;padding:24px 22px 28px;text-align:center}
+.paralelo h3{font-size:clamp(23px,2.6vw,30px);line-height:1.15;font-weight:600;text-wrap:balance}
+.paralelo p{max-width:34ch;margin:8px 0 20px;text-wrap:balance}
+.paralelo .ver{margin-top:auto;min-height:44px;padding:8px 22px}
+@media(hover:hover){.paralelo:hover{transform:translateY(-6px)}}
+@media(min-width:700px){#lista-paralelos{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;max-width:1000px;margin-inline:auto}}
+
 /* Formatos */
+.formatos{background:var(--blanco)}
 .formatos ul{display:grid;grid-auto-flow:column;grid-auto-columns:min(72vw,270px);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;
   margin:32px calc(var(--margen)*-1) 0;padding:6px var(--margen) 34px;scroll-padding-inline:var(--margen);scrollbar-width:none}
 .formatos ul::-webkit-scrollbar{display:none}
@@ -124,7 +137,6 @@ dialog::backdrop{background:rgba(50,28,32,.6)}
 @media(min-width:900px){.formatos ul{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-inline:0;padding-inline:0;overflow:visible}}
 
 /* Marcas */
-.marcas{background:var(--blanco)}
 .marcas h2{max-width:20ch;margin-inline:auto}
 .marcas .ancho>p{margin-top:16px;text-align:center}
 #lista-marcas{display:grid;gap:14px;margin-top:32px}
@@ -175,6 +187,13 @@ dialog::backdrop{background:rgba(50,28,32,.6)}
     <div class="filtros" id="filtros" role="group" aria-label="Filtrar por tema"></div>
     <ul class="grilla" id="lista"></ul>
     <button class="boton" id="mas">Ver más</button>
+  </div>
+</section>
+
+<section class="paralelos" id="paralelos">
+  <div class="ancho">
+    <h2>Proyectos <em>paralelos</em></h2>
+    <ul id="lista-paralelos"></ul>
   </div>
 </section>
 
@@ -337,6 +356,12 @@ const PROYECTOS = [
 
 const TEMAS = ["Cultura", "Deporte", "Sustentabilidad", "UGC", "Viajes"];
 
+// Proyectos fuera de las redes. pagina: el archivo que se abre al tocar la tarjeta
+const PARALELOS = [
+  { titulo: "Alianza CAIC y CCAAR", texto: "Uní a un club y a una escuela de alemán de Rosario.", foto: "alianza-club", foco: "35%", pagina: "alianza.html" },
+  { titulo: "Challenge ODS", texto: "Participé en el desafío del Goethe-Institut Argentina.", foto: "ods-17", foco: "28%", pagina: "challenge-ods.html" }
+];
+
 // ver: qué proyectos se abren al tocar la tarjeta
 const FORMATOS = [
   { titulo: "Reels", texto: "Libros, pelis, deporte y preguntas sobre cómo vivimos.", clip: "rizoma", ver: p => p.tipo === "Reel" },
@@ -463,7 +488,8 @@ $("#filtros").onclick = e => {
 };
 filtrar();
 
-/* Formatos y marcas */
+/* Paralelos, formatos y marcas */
+$("#lista-paralelos").innerHTML = PARALELOS.map(p => `<li><a class="paralelo" href="${p.pagina}"><img src="img/${p.foto}.jpg" alt="" loading="lazy" style="--foco:${p.foco}"><div><h3>${p.titulo}</h3><p>${p.texto}</p><span class="ver">Ver el proyecto</span></div></a></li>`).join("");
 $("#lista-formatos").innerHTML = FORMATOS.map(f => `<li><button class="abre"><div class="pantalla">${clip(f.clip)}</div><h3>${f.titulo}</h3><p>${f.texto}</p><span class="ver">Ver ejemplos</span></button></li>`).join("");
 $("#lista-marcas").innerHTML = MARCAS.map(m => `<li><img src="img/${m.icono}-crema.svg" alt=""><h3>${m.titulo}</h3><ul>${m.busco.map(b => `<li>${b}</li>`).join("")}</ul></li>`).join("");
 [...$("#lista-formatos").children].forEach((li, i) => li.firstChild.onclick = () => abrir(cuales(FORMATOS[i].ver)));
