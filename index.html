@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Giuliana Raggio</title>
 <meta name="description" content="Giuli: deporte, viajes, libros y pelis. Mis redes, mis últimos posteos y cómo trabajar juntos.">
-<meta name="theme-color" content="#f794b5">
+<meta name="theme-color" content="#fff1ea">
 <meta property="og:title" content="Giuliana Raggio">
 <meta property="og:description" content="Mis redes, mis últimos posteos y cómo trabajar juntos.">
 <meta property="og:image" content="img/foto-cafe.webp">
@@ -56,24 +56,25 @@ img { display: block; max-width: 100%; }
 /* ───────── 1 · Portada ───────── */
 .hero {
   position: relative; isolation: isolate; overflow: hidden;
-  background: var(--rosa);
+  background: var(--crema);
   color: var(--texto); text-align: center;
   padding: calc(18px + env(safe-area-inset-top)) var(--gutter) 0;
   border-radius: 0 0 32px 32px; overflow: hidden;
 }
 .hero__top { display: flex; justify-content: space-between; align-items: center; font: 600 13px/1 var(--sans); }
 .hero__top img { width: 22px; width: 34px; }
-.hero__titulo { margin: 34px 0 0; font: 700 40px/1.08 var(--sans); letter-spacing: -.02em; color: var(--crema); text-shadow: var(--sombra-letra); }
-.hero__titulo .ser { font-size: 1.05em; }
+.hero__top span { color: var(--rosa-fuerte); }
+.hero__titulo { margin: 34px 0 0; font: 700 40px/1.08 var(--sans); letter-spacing: -.02em; color: var(--rosa-fuerte); }
+.hero__titulo .ser { font-size: 1.05em; color: var(--mango); text-shadow: var(--sombra-mango); }
 .hero__bajada { margin: 12px auto 0; max-width: 30ch; font: 400 16px/1.5 var(--sans); text-wrap: balance; }
 /* pantalla dividida: texto arriba sobre el fondo, foto completa a sangre abajo (nada encima) */
 .hero__foto { margin: 24px calc(var(--gutter) * -1) 0; }
 .hero__foto img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 67%; }
 @keyframes titilar { 0%, 62% { opacity: 1; } 63%, 78% { opacity: 0; } 79% { opacity: 1; } }
 .hero__redes { position: relative; z-index: 4; display: flex; justify-content: center; gap: 10px; margin-top: 18px; }
-.hero__redes a { width: 46px; height: 46px; border-radius: 50%; background: var(--crema); display: grid; place-items: center; box-shadow: 0 6px 18px rgba(150,40,80,.28); transition: transform .2s; }
+.hero__redes a { width: 46px; height: 46px; border-radius: 50%; background: var(--rosa-fuerte); display: grid; place-items: center; box-shadow: 0 6px 18px rgba(150,40,80,.28); transition: transform .2s; }
 .hero__redes a:active { transform: scale(.92); }
-.hero__redes svg { width: 22px; height: 22px; fill: var(--rosa-fuerte); }
+.hero__redes svg { width: 22px; height: 22px; fill: var(--crema); }
 
 /* ───────── 2 · Tablero de salidas ───────── */
 .tablero { background: var(--rosa); color: var(--crema); border-radius: 26px; padding: 18px 14px 8px; box-shadow: 0 18px 40px -18px rgba(150,40,80,.6); }
@@ -200,7 +201,7 @@ img { display: block; max-width: 100%; }
 
   <!-- 1 · PORTADA -->
   <header class="hero">
-    <div class="hero__top"><span>Giuliana Raggio</span><img src="img/nuevos/flor-crema.png" alt=""></div>
+    <div class="hero__top"><span>Giuliana Raggio</span><img src="img/nuevos/flor-rosa-fuerte.png" alt=""></div>
     <h1 class="hero__titulo">¡Hola! Soy <span class="ser">Giuli</span></h1>
     <p class="hero__bajada">Hago contenido sobre mis hobbies: deporte, viajes, libros y pelis.</p>
     <nav class="hero__redes" aria-label="Redes">
