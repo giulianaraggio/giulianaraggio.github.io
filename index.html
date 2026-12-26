@@ -17,7 +17,7 @@
 /* ───────── Identidad Giuliana Raggio (tokens del sistema de diseño) ───────── */
 :root {
   color-scheme: light;
-  --crema: #fff1ea; --rosa: #f794b5; --rosa-fuerte: #ec4f82; /* solo detalles */ --mango: #ffc25e; --blanco: #fff;
+  --crema: #fff1ea; --rosa: #f794b5; --rosa-fuerte: #ec4f82; /* títulos y detalles; nunca sobre mango, rosa ni fotos */ --mango: #ffc25e; --blanco: #fff;
   --texto: #4a3b3d; /* solo para letra chica: el rosa no se lee en ese tamaño */
   --sombra-letra: 0 1px 2px rgba(150,40,80,.45), 0 3px 12px rgba(150,40,80,.3);
   --sombra-mango: 0 1px 2px rgba(130,60,20,.6), 0 3px 12px rgba(130,60,20,.35);
@@ -42,7 +42,7 @@ img { display: block; max-width: 100%; }
 .cap--crema { background: var(--crema); color: var(--texto); }
 .sec { padding: 56px var(--gutter) 0; }
 .sec__head { text-align: center; margin: 0 auto 22px; }
-.sec__titulo { margin: 0; color: var(--rosa); text-shadow: var(--sombra-letra); font: 700 29px/1.15 var(--sans); letter-spacing: -.015em; text-wrap: balance; }
+.sec__titulo { margin: 0; color: var(--rosa-fuerte); font: 700 29px/1.15 var(--sans); letter-spacing: -.015em; text-wrap: balance; }
 .sec__titulo .ser { font-size: 1.05em; }
 .sec__bajada { margin: 8px auto 0; max-width: 32ch; font: 400 15px/1.5 var(--sans); text-wrap: pretty; }
 .sec__titulo .ser { color: var(--mango); text-shadow: var(--sombra-mango); }
@@ -62,8 +62,9 @@ img { display: block; max-width: 100%; }
   border-radius: 0 0 32px 32px; overflow: hidden;
 }
 .hero__top { display: flex; justify-content: space-between; align-items: center; font: 600 13px/1 var(--sans); }
+.hero__top span { color: var(--rosa-fuerte); }
 .hero__top img { width: 22px; width: 34px; }
-.hero__titulo { margin: 34px 0 0; font: 700 40px/1.08 var(--sans); letter-spacing: -.02em; color: var(--rosa); text-shadow: var(--sombra-letra); }
+.hero__titulo { margin: 34px 0 0; font: 700 40px/1.08 var(--sans); letter-spacing: -.02em; color: var(--rosa-fuerte); }
 .hero__titulo .ser { font-size: 1.05em; color: var(--mango); text-shadow: var(--sombra-mango); }
 .hero__bajada { margin: 12px auto 0; max-width: 30ch; font: 400 16px/1.5 var(--sans); text-wrap: balance; }
 /* pantalla dividida: texto arriba sobre el fondo, foto completa a sangre abajo (nada encima) */
@@ -157,7 +158,7 @@ img { display: block; max-width: 100%; }
 .porta__barra i:first-child { background: var(--mango); }
 .porta__vista { aspect-ratio: 16 / 10; border-radius: 16px; overflow: hidden; background: var(--crema); display: grid; place-items: center; font: 600 14px/1.4 var(--sans); text-align: center; }
 .porta__vista img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-.porta__pronto { font: 700 30px/1.1 var(--sans); }
+.porta__pronto { color: var(--rosa-fuerte); font: 700 30px/1.1 var(--sans); }
 .porta__pronto img { width: 64px; height: 64px; object-fit: contain; margin: 0 auto 10px; }
 .porta__pie[hidden] { display: none; }
 .porta__pie { display: flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 12px; border-radius: 999px; background: var(--mango); font: 700 15px/1 var(--sans); }
@@ -167,10 +168,10 @@ img { display: block; max-width: 100%; }
 .pase__arriba { padding: 22px 22px 20px; }
 .pase__head { display: flex; justify-content: space-between; align-items: center; }
 .pase__head b { font: 700 12px/1 var(--sans); letter-spacing: .16em; }
-.pase__titulo { color: var(--rosa); text-shadow: var(--sombra-letra); margin: 18px 0 0; font: 700 26px/1.15 var(--sans); letter-spacing: -.015em; }
-.pase__titulo .ser { font-size: 1.05em; color: var(--rosa-fuerte); text-shadow: none; }
+.pase__titulo { color: var(--rosa-fuerte); margin: 18px 0 0; font: 700 26px/1.15 var(--sans); letter-spacing: -.015em; }
+.pase__titulo .ser { font-size: 1.05em; color: var(--mango); text-shadow: var(--sombra-mango); }
 .pase__ruta { display: flex; align-items: center; justify-content: space-between; margin: 20px 0 6px; }
-.pase__ruta strong { display: block; font: 700 30px/1 var(--sans); letter-spacing: .02em; }
+.pase__ruta strong { display: block; color: var(--rosa-fuerte); font: 700 30px/1 var(--sans); letter-spacing: .02em; }
 .pase__ruta small { display: block; font: 400 12px/1.3 var(--sans); margin-top: 4px; }
 .pase__ruta .der { text-align: right; }
 .pase__avion { flex: 1; display: flex; align-items: center; gap: 6px; padding: 0 10px; }
